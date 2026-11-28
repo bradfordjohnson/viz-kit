@@ -17,15 +17,17 @@ export default {
   // ],
 
   // Content to add to the head of the page, e.g. for a favicon:
-  head: '<link rel="icon" href="https://raw.githubusercontent.com/bradfordjohnson/portfolio/refs/heads/master/fordjohnson.com/_assets/_images/logo.svg" type="image/svg" sizes="32x32">',
-
+  head: ({path}) => `
+    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://viz-kit.fordjohnson.com${path.replace(/\/index$/, "/")}">
+    <script type="module" src="/assets/analytics.js"></script>
+  `,
   // The path to the source root.
   root: "src",
-
   // Some additional configuration options and their defaults:
   // theme: "default", // try "light", "dark", "slate", etc.
   // header: "", // what to show in the header (HTML)
-  footer: "created by Ford Johnson", // what to show in the footer (HTML)
+  footer: '<a href="https://fordjohnson.com" data-ui-section="footer">Ford Johnson</a> · <a href="https://github.com/bradfordjohnson/viz-kit" data-ui-section="footer">GitHub</a>',
   // sidebar: true, // whether to show the sidebar
   toc: true, // whether to show the table of contents
   // pager: true, // whether to show previous & next links in the footer

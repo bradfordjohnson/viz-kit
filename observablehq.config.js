@@ -25,7 +25,7 @@ export default {
   // The path to the source root.
   root: "src",
   // Some additional configuration options and their defaults:
-  // theme: "default", // try "light", "dark", "slate", etc.
+  theme: "light", // "default", // try "light", "dark", "slate", etc.
   // header: "", // what to show in the header (HTML)
   footer: '<a href="https://fordjohnson.com" data-ui-section="footer">Ford Johnson</a> · <a href="https://github.com/bradfordjohnson/viz-kit" data-ui-section="footer">GitHub</a>',
   // sidebar: true, // whether to show the sidebar

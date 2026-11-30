@@ -14,6 +14,7 @@ A collection of custom, minimalist D3 and Observable Plot components designed fo
 | **[Raincloud](#raincloud)** | [`src/components/raincloud.js`](./src/components/raincloud.js) | Distribution chart combining a density cloud, box plot, and jittered raw points, with horizontal and vertical orientations and hover tooltips |
 | **[Funnel](#funnel)** | [`src/components/funnel.js`](./src/components/funnel.js) | Sequential drop-off chart with smooth connector bands, step-to-step conversion callouts, and hover tooltips |
 | **[Bar](#bar)** | [`src/components/bar.js`](./src/components/bar.js) | Simple, stacked, grouped, and 100% stacked bars in either orientation, with totals, in-segment labels, and hover tooltips |
+| **[Line](#line)** | [`src/components/line.js`](./src/components/line.js) | Time-series and trend chart with multiple series, optional area fill, direct end labels, and a shared hover tooltip |
 
 ### Raincloud
 
@@ -62,3 +63,18 @@ barChart(revenue, {category: "quarter", value: "revenue", series: "channel", mod
 ```
 
 Key options: `value` (required), `category`, `series`, `mode` (`"stacked"`, `"grouped"`, or `"percent"`), `orient`, `sort`, `colors`, `showValues`, `showTotals`, `animate`.
+
+### Line
+
+Trends over time or any ordered axis, with one or many series.
+
+Multi-series line
+![Line visual](./examples/line-example.svg)
+
+```js
+import {lineChart} from "./components/line.js";
+
+lineChart(traffic, {x: "week", value: "sessions", series: "channel", legend: "end"})
+```
+
+Key options: `value` (required), `x`, `series`, `curve` (`"linear"`, `"monotone"`, `"natural"`, or `"step"`), `area`, `zero`, `legend` (`"top"` or `"end"`), `colors`, `showPoints`, `animate`.

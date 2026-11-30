@@ -2,6 +2,7 @@ import * as d3 from "npm:d3";
 import { barChart } from "./components/bar.js";
 import { raincloudChart } from "./components/raincloud.js";
 import { funnelChart } from "./components/funnel.js";
+import { lineChart } from "./components/line.js";
 
 export function exampleBarChart() {
     const metric = [
@@ -176,4 +177,89 @@ export function exampleCustomColorFunnelChart() {
         gap: 36,
         margin: { top: 16, right: 110, bottom: 16, left: 16 },
     });
+}
+
+const noise = d3.randomNormal.source(d3.randomLcg(21));
+const weeks = d3.range(26).map((w) => new Date(Date.UTC(2026, 0, 5) + w * 7 * 864e5));
+
+const wobble = d3.randomNormal.source(d3.randomLcg(5))(0, 250);
+
+const dau = d3.range(90).map((d) => ({
+    day: new Date(Date.UTC(2026, 0, 1) + d * 864e5),
+    users: Math.round(12000 + d * 45 + 900 * Math.sin((d * 2 * Math.PI) / 7) + wobble())
+}));
+
+export const traffic = [
+    { channel: "a", base: 4000, growth: 90, sd: 150 },
+    { channel: "b", base: 2600, growth: 40, sd: 220 },
+    { channel: "c", base: 1200, growth: 25, sd: 90 },
+    { channel: "d", base: 900, growth: 5, sd: 60 }
+].flatMap(({ channel, base, growth, sd }) => {
+    const draw = noise(0, sd);
+    return weeks.map((week, w) => ({ week, channel, sessions: Math.round(base + growth * w + draw()) }));
+});
+
+export const retention = [
+    { cohort: "Jan", floor: 0.22, decay: 0.45 },
+    { cohort: "Feb", floor: 0.26, decay: 0.40 },
+    { cohort: "Mar", floor: 0.31, decay: 0.36 }
+].flatMap(({ cohort, floor, decay }) =>
+    d3.range(13).map((week) => ({
+        cohort,
+        week,
+        retained: +(floor + (1 - floor) * Math.exp(-decay * week)).toFixed(3)
+    }))
+);
+
+export function exampleLineChart() {
+    const size = { width: 460, height: 320 };
+    return lineChart(traffic, {
+        ...size,
+        x: "week",
+        value: "sessions",
+        series: "channel",
+        valueLabel: "sessions",
+        axisLabel: "Weekly sessions ↑"
+    })
+}
+
+export function exampleDirectLabelLineChart() {
+    const size = { width: 460, height: 320 };
+    return lineChart(traffic, {
+        ...size, x: "week", value: "sessions", series: "channel",
+        valueLabel: "sessions", legend: "end", margin: { right: 80 }
+    })
+}
+
+export function exampleSmoothLineChart() {
+    const size = { width: 460, height: 320 };
+    return lineChart(dau, {
+        ...size, x: "day", value: "users", valueLabel: "users",
+        area: true, curve: "monotone", zero: false
+    })
+}
+
+export function exampleStepsLineChart() {
+    const size = { width: 460, height: 320 };
+    return lineChart(traffic.filter((d) => d.channel === "a"), {
+        ...size, x: "week", value: "sessions",
+        valueLabel: "sessions", curve: "step", showPoints: true
+    })
+}
+
+export function exampleNumericAxisXLineChart() {
+    const size = { width: 460, height: 320 };
+    return lineChart(retention, {
+        ...size, x: "week", value: "retained", series: "cohort",
+        curve: "monotone", legend: "end", margin: { right: 70 },
+        valueFormat: d3.format(".0%"), xFormat: d3.format("d")
+    })
+}
+
+export function exampleCustomColorLineChart() {
+    const size = { width: 460, height: 320 };
+    return lineChart(traffic, {
+        ...size, x: "week", value: "sessions", series: "channel",
+        strokeWidth: 3, showGrid: false, colors: ["#6366f1", "#8b5cf6", "#ec4899", "#f59e0b"]
+    })
 }

@@ -1,5 +1,7 @@
 # Viz Kit
 
+[![Deploy](https://github.com/bradfordjohnson/viz-kit/actions/workflows/deploy.yml/badge.svg)](https://github.com/bradfordjohnson/viz-kit/actions/workflows/deploy.yml)
+
 A collection of custom, minimalist D3 and Observable Plot components designed for clarity, clean typography, and easy reuse across my projects and Observable notebooks.
 
 * **Live Demos:** [viz-kit.fordjohnson.com](https://viz-kit.fordjohnson.com/)

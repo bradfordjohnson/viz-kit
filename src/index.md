@@ -1,6 +1,6 @@
 # Viz Kit
 
-A collection of custom, minimalist D3 and Observable Plot components designed for clarity, clean typography, and easy reuse across my Observable notebooks and projects.
+A collection of custom, minimalist D3 and Observable Plot components designed for clarity, clean typography, and easy reuse across my projects and Observable notebooks.
 
 
 ## Raincloud

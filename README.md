@@ -33,7 +33,7 @@ raincloudChart(sessions, {
 })
 ```
 
-Key options: `value` (required), `group`, `orient` (`"horizontal"` or `"vertical"`), `densityScale` (`"shared"` or `"group"`), `bandwidth`, `colors`, `showCloud` / `showBox` / `showRain`, `seed`, `animate`. See the [full options table](#) for the rest.
+Key options: `value` (required), `group`, `orient` (`"horizontal"` or `"vertical"`), `densityScale` (`"shared"` or `"group"`), `bandwidth`, `colors`, `showCloud` / `showBox` / `showRain`, `seed`, `animate`.
 
 ## Funnel
 
@@ -51,4 +51,4 @@ import {funnelChart} from "./components/funnel.js";
 funnelChart(funnel, {value: "users", align: "left"})
 ```
 
-Key options: `value` (required), `stage`, `align` (`"center"` or `"left"`), `colors`, `valueLabel`, `pctFormat`, `valueFormat`, `animate`. See the [full options table](#) for the rest.
+Key options: `value` (required), `stage`, `align` (`"center"` or `"left"`), `colors`, `valueLabel`, `pctFormat`, `valueFormat`, `animate`.

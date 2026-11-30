@@ -22,6 +22,8 @@ if (!window.__vizKitAnalyticsInitialized) {
 
     if (!target || target.getAttribute("data-track-click") === "false") return;
 
+    var rel = (target.getAttribute("rel") || "").trim() || undefined;
+
     var isCopyButton = target.classList.contains("observablehq-pre-copy");
 
     var codeBlock = isCopyButton
@@ -60,6 +62,7 @@ if (!window.__vizKitAnalyticsInitialized) {
         ui_section:
         target.getAttribute("data-ui-section") ||
         (isCopyButton ? "code_block" : undefined),
+        url_rel: isLink ? rel : undefined,
         element_type:
         target.getAttribute("data-element-type") ||
         (isCopyButton ? "code_copy" : isLink ? "link" : isButton ? "button" : target.tagName.toLowerCase()),

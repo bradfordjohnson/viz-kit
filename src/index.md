@@ -1,11 +1,13 @@
+---
+toc: false
+---
+
 # Viz Kit
 
 A collection of custom, minimalist D3 and Observable Plot components designed for clarity, clean typography, and easy reuse across my projects and Observable notebooks.
 
 ```js
-import {exampleBarChart} from "./bar.js";
-import {exampleVerticalFunnelChart} from "./funnel.js";
-import {exampleVerticalRaincloudChart} from "./raincloud.js";
+import {exampleBarChart, exampleVerticalFunnelChart, exampleVerticalRaincloudChart} from "./charts.js";
 ```
 
 <div class="grid grid-cols-2">

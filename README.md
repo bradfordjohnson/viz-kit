@@ -11,6 +11,7 @@ A collection of custom, minimalist D3 and Observable Plot components designed fo
 |---|---|---|
 | **Raincloud** | [`src/components/raincloud.js`](./src/components/raincloud.js) | Distribution chart combining a density cloud, box plot, and jittered raw points, with horizontal and vertical orientations and hover tooltips |
 | **Funnel** | [`src/components/funnel.js`](./src/components/funnel.js) | Sequential drop-off chart with smooth connector bands, step-to-step conversion callouts, and hover tooltips |
+| **Bar** | [`src/components/bar.js`](./src/components/bar.js) | Simple, stacked, grouped, and 100% stacked bars in either orientation, with totals, in-segment labels, and hover tooltips |
 
 ## Raincloud
 
@@ -52,3 +53,24 @@ funnelChart(funnel, {value: "users", align: "left"})
 ```
 
 Key options: `value` (required), `stage`, `align` (`"center"` or `"left"`), `colors`, `valueLabel`, `pctFormat`, `valueFormat`, `animate`.
+
+## Bar
+
+Category comparisons and composition, with stacked, grouped, and 100% stacked variations.
+
+Stacked bar
+![Stacked bar visual](./examples/bar-example-stacked.svg)
+
+Grouped bar
+![Grouped bar visual](./examples/bar-example-grouped.svg)
+
+100% stacked bar
+![100% stacked bar visual](./examples/bar-example-percent.svg)
+
+```js
+import {barChart} from "./components/bar.js";
+
+barChart(revenue, {category: "quarter", value: "revenue", series: "channel", mode: "stacked"})
+```
+
+Key options: `value` (required), `category`, `series`, `mode` (`"stacked"`, `"grouped"`, or `"percent"`), `orient`, `sort`, `colors`, `showValues`, `showTotals`, `animate`.

@@ -38,7 +38,8 @@ export default {
         {name: "Raincloud", path: "/raincloud"},
         {name: "Funnel", path: "/funnel"},
         {name: "Bar", path: "/bar"},
-        {name: "Line", path: "/line"}
+        {name: "Line", path: "/line"},
+        {name: "Treemap", path: "/treemap"}
       ]
     }
   ],

@@ -7,7 +7,7 @@ toc: false
 A collection of custom, minimalist D3 and Observable Plot components designed for clarity, clean typography, and easy reuse across my projects and Observable notebooks.
 
 ```js
-import {exampleBarChart, exampleVerticalFunnelChart, exampleVerticalRaincloudChart, exampleLineChart} from "./charts.js";
+import {exampleBarChart, exampleVerticalFunnelChart, exampleVerticalRaincloudChart, exampleLineChart, exampleTreemapChart} from "./charts.js";
 ```
 
 <div class="grid grid-cols-2">
@@ -29,6 +29,11 @@ import {exampleBarChart, exampleVerticalFunnelChart, exampleVerticalRaincloudCha
   <div class="card">
     <h2><a href="/line">Line</a></h2>
     ${exampleLineChart()}
+  
+  </div>
+    <div class="card">
+    <h2><a href="/treemap">Treemap</a></h2>
+    ${exampleTreemapChart()}
   
   </div>
 </div>

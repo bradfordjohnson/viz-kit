@@ -3,6 +3,7 @@ import { barChart } from "./components/bar.js";
 import { raincloudChart } from "./components/raincloud.js";
 import { funnelChart } from "./components/funnel.js";
 import { lineChart } from "./components/line.js";
+import { treemapChart } from "./components/treemap.js";
 
 export function exampleBarChart() {
     const metric = [
@@ -101,11 +102,14 @@ const sessions = spec.flatMap(({ device, n, mu, sd }) => {
 });
 
 export function exampleRaincloudChart() {
-    return raincloudChart([...sessions], { group: "device", value: "minutes" });
+    const size = { width: 460, height: 320 };
+    return raincloudChart([...sessions], { ...size, group: "device", value: "minutes" });
 }
 
 export function exampleVerticalRaincloudChart() {
+    const size = { width: 460, height: 320 };
     return raincloudChart(sessions, {
+        ...size,
         group: "device",
         value: "minutes",
         valueLabel: "min",
@@ -119,7 +123,9 @@ export function exampleVerticalRaincloudChart() {
 }
 
 export function exampleSoloRaincloudChart() {
+    const size = { width: 460, height: 320 };
     return raincloudChart(sessions, {
+        ...size,
         value: "minutes",
         valueLabel: "min",
         axisLabel: "Session length (minutes) →",
@@ -131,7 +137,9 @@ export function exampleSoloRaincloudChart() {
 }
 
 export function exampleDryRaincloudChart() {
+    const size = { width: 460, height: 320 };
     return raincloudChart(sessions, {
+        ...size,
         group: "device",
         value: "minutes",
         densityScale: "group",
@@ -153,11 +161,14 @@ const funnel = [
 ];
 
 export function exampleFunnelChart() {
-    return funnelChart([...funnel], { value: "users", align: "center" });
+    const size = { width: 460, height: 320 };
+    return funnelChart([...funnel], { ...size, value: "users", align: "center" });
 }
 
 export function exampleVerticalFunnelChart() {
+    const size = { width: 460, height: 320 };
     return funnelChart([...funnel], {
+        ...size,
         value: "users",
         align: "left",
         width: 460,
@@ -168,7 +179,9 @@ export function exampleVerticalFunnelChart() {
 }
 
 export function exampleCustomColorFunnelChart() {
+    const size = { width: 460, height: 320 };
     return funnelChart([...funnel], {
+        ...size,
         value: "users",
         valueLabel: "users",
         colors: ["#6366f1", "#8b5cf6", "#ec4899"],
@@ -262,4 +275,89 @@ export function exampleCustomColorLineChart() {
         ...size, x: "week", value: "sessions", series: "channel",
         strokeWidth: 3, showGrid: false, colors: ["#6366f1", "#8b5cf6", "#ec4899", "#f59e0b"]
     })
+}
+
+export const spend = [
+    { team: "Platform", service: "Compute",   cost: 182 },
+    { team: "Platform", service: "Storage",   cost: 64 },
+    { team: "Platform", service: "Network",   cost: 38 },
+    { team: "Data",     service: "Compute",   cost: 96 },
+    { team: "Data",     service: "Storage",   cost: 140 },
+    { team: "Data",     service: "Warehouse", cost: 118 },
+    { team: "Product",  service: "Compute",   cost: 74 },
+    { team: "Product",  service: "CDN",       cost: 52 },
+    { team: "Product",  service: "Database",  cost: 61 },
+    { team: "Product",  service: "Search",    cost: 33 },
+];
+
+export function exampleTreemapChart() {
+    const storage = [
+        { type: "Video", gb: 412 },
+        { type: "Photos", gb: 268 },
+        { type: "Apps", gb: 154 },
+        { type: "Documents", gb: 96 },
+        { type: "Music", gb: 71 },
+        { type: "Other", gb: 38 },
+    ];
+    const size = { width: 460, height: 320 };
+
+    return treemapChart(storage, {
+        ...size,
+        name: "type",
+        value: "gb",
+        valueLabel: "GB",
+    });
+}
+
+export function exampleGroupedTreemapChart() {
+    const size = { width: 460, height: 320 };
+    return treemapChart(spend, {
+        ...size,
+        name: "service",
+        value: "cost",
+        group: "team",
+        valueLabel: "$K",
+    });
+}
+
+export function exampleNestedTreemapChart() {
+    const size = { width: 460, height: 320 };
+    const population = [
+        { continent: "Asia", country: "India", people: 1430 },
+        { continent: "Asia", country: "China", people: 1410 },
+        { continent: "Asia", country: "Indonesia", people: 277 },
+        { continent: "Asia", country: "Japan", people: 124 },
+        { continent: "Africa", country: "Nigeria", people: 224 },
+        { continent: "Africa", country: "Ethiopia", people: 126 },
+        { continent: "Africa", country: "Egypt", people: 112 },
+        { continent: "Americas", country: "United States", people: 335 },
+        { continent: "Americas", country: "Brazil", people: 216 },
+        { continent: "Americas", country: "Mexico", people: 128 },
+        { continent: "Europe", country: "Russia", people: 144 },
+        { continent: "Europe", country: "Germany", people: 84 },
+    ];
+
+    return treemapChart(population, {
+        ...size,
+        name: "country",
+        value: "people",
+        group: "continent",
+        valueLabel: "M people",
+    });
+}
+
+export function exampleStyledTreemapChart() {
+    const size = { width: 460, height: 320 };
+    return treemapChart(spend, {
+        ...size,
+        name: "service",
+        value: "cost",
+        group: "team",
+        colorBy: "name",
+        gap: 3,
+        radius: 8,
+        showValues: false,
+        valueLabel: "$K",
+        colors: ["#6366f1", "#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#06b6d4", "#64748b"],
+    });
 }

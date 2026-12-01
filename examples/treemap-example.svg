@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  viewBox="0,0,460,320"
+  width="100%"
+  style="
+    font:
+      13px system-ui,
+      sans-serif;
+    overflow: visible;
+  "
+>
+  <g transform="translate(8,8)">
+    <g></g>
+    <g>
+      <rect
+        x="0"
+        y="0"
+        width="289.89605389797885"
+        height="183.4"
+        rx="4"
+        fill="rgb(78, 121, 167)"
+        style="cursor: default"
+        stroke-opacity="0.6"
+        stroke-width="1.5"
+      ></rect>
+      <rect
+        x="0"
+        y="185.4"
+        width="289.89605389797885"
+        height="118.6"
+        rx="4"
+        fill="rgb(133, 162, 194)"
+        style="cursor: default"
+        stroke-opacity="0.6"
+        stroke-width="1.5"
+      ></rect>
+      <rect
+        x="291.89605389797885"
+        y="0"
+        width="152.10394610202115"
+        height="129.26462395543174"
+        rx="4"
+        fill="rgb(176, 195, 215)"
+        style="cursor: default"
+        stroke-opacity="0.6"
+        stroke-width="1.5"
+      ></rect>
+      <rect
+        x="291.89605389797885"
+        y="131.26462395543174"
+        width="86.5866995556529"
+        height="140.3454038997215"
+        rx="4"
+        fill="rgb(198, 211, 226)"
+        style="cursor: default"
+        stroke-opacity="0.6"
+        stroke-width="1.5"
+      ></rect>
+      <rect
+        x="380.48275345363174"
+        y="131.26462395543174"
+        width="63.517246546368256"
+        height="140.3454038997215"
+        rx="4"
+        fill="rgb(207, 219, 231)"
+        style="cursor: default"
+      ></rect>
+      <rect
+        x="291.89605389797885"
+        y="273.61002785515325"
+        width="152.10394610202115"
+        height="30.38997214484675"
+        rx="4"
+        fill="rgb(220, 228, 237)"
+        style="cursor: default"
+      ></rect>
+    </g>
+    <g>
+      <text
+        x="8"
+        y="19.9"
+        font-size="14"
+        fill="#fff"
+        pointer-events="none"
+        opacity="1"
+      >
+        <tspan x="8" font-weight="600">Video</tspan>
+        <tspan x="8" dy="1.35em" fill-opacity="0.85">412</tspan>
+      </text>
+      <text
+        x="8"
+        y="205.3"
+        font-size="14"
+        fill="#111"
+        pointer-events="none"
+        opacity="1"
+      >
+        <tspan x="8" font-weight="600">Photos</tspan>
+        <tspan x="8" dy="1.35em" fill-opacity="0.85">268</tspan>
+      </text>
+      <text
+        x="299.89605389797885"
+        y="18.2"
+        font-size="12"
+        fill="#111"
+        pointer-events="none"
+        opacity="1"
+      >
+        <tspan x="299.89605389797885" font-weight="600">Apps</tspan>
+        <tspan x="299.89605389797885" dy="1.35em" fill-opacity="0.85">
+          154
+        </tspan>
+      </text>
+      <text
+        x="299.89605389797885"
+        y="149.46462395543173"
+        font-size="12"
+        fill="#111"
+        pointer-events="none"
+        opacity="1"
+      >
+        <tspan x="299.89605389797885" font-weight="600">Documents</tspan>
+        <tspan x="299.89605389797885" dy="1.35em" fill-opacity="0.85">96</tspan>
+      </text>
+      <text
+        x="388.48275345363174"
+        y="149.46462395543173"
+        font-size="12"
+        fill="#111"
+        pointer-events="none"
+        opacity="1"
+      >
+        <tspan x="388.48275345363174" font-weight="600">Music</tspan>
+        <tspan x="388.48275345363174" dy="1.35em" fill-opacity="0.85">71</tspan>
+      </text>
+      <text
+        x="299.89605389797885"
+        y="291.81002785515324"
+        font-size="12"
+        fill="#111"
+        pointer-events="none"
+        opacity="1"
+      >
+        <tspan x="299.89605389797885" font-weight="600">Other</tspan>
+      </text>
+    </g>
+    <g></g>
+  </g>
+</svg>

@@ -50,6 +50,6 @@ import {exampleFunnelChart, exampleVerticalFunnelChart, exampleCustomColorFunnel
 | `width` | `900` | Chart width in px (scales to container) |
 | `barHeight` | `56` | Height of each bar in px |
 | `gap` | `44` | Vertical space between bars, holds the connector and % label |
-| `margin` | `{top: 16, right: 200, bottom: 16, left: 16}` | Chart margins; `right` leaves room for the labels |
+| `margin` | `{top: 16, right: 200, bottom: 16, left: 16}` | Partial override, e.g. `{right: 110}` keeps the other sides at their defaults. `right` leaves room for the labels |
 | `animate` | `true` | Animate on load |
 | `duration` | `700` | Bar animation duration in ms |

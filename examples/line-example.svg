@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  viewBox="0,0,900,420"
+  width="100%"
+  style="
+    font:
+      13px system-ui,
+      sans-serif;
+    overflow: visible;
+  "
+>
+  <g
+    transform="translate(56,0)"
+    fill="none"
+    font-size="10"
+    font-family="sans-serif"
+    text-anchor="end"
+  >
+    <g class="tick" opacity="1" transform="translate(0,388)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        0
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,335.0769230769231)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        1,000
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,282.15384615384613)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        2,000
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,229.23076923076923)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        3,000
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,176.30769230769232)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        4,000
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,123.38461538461536)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        5,000
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,70.46153846153845)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        6,000
+      </text>
+    </g>
+  </g>
+  <g
+    transform="translate(0,388)"
+    fill="none"
+    font-size="10"
+    font-family="sans-serif"
+    text-anchor="middle"
+  >
+    <path
+      class="domain"
+      stroke="currentColor"
+      d="M56,0H876"
+      stroke-opacity="0.3"
+    ></path>
+    <g class="tick" opacity="1" transform="translate(182.51428571428568,0)">
+      <line stroke="currentColor" y2="6" stroke-opacity="0.3"></line>
+      <text
+        fill="currentColor"
+        y="14"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        February
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(313.71428571428567,0)">
+      <line stroke="currentColor" y2="6" stroke-opacity="0.3"></line>
+      <text
+        fill="currentColor"
+        y="14"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        March
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(458.9714285714286,0)">
+      <line stroke="currentColor" y2="6" stroke-opacity="0.3"></line>
+      <text
+        fill="currentColor"
+        y="14"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        April
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(599.5428571428571,0)">
+      <line stroke="currentColor" y2="6" stroke-opacity="0.3"></line>
+      <text
+        fill="currentColor"
+        y="14"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        May
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(744.8,0)">
+      <line stroke="currentColor" y2="6" stroke-opacity="0.3"></line>
+      <text
+        fill="currentColor"
+        y="14"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        June
+      </text>
+    </g>
+  </g>
+  <g transform="translate(56,12)">
+    <g transform="translate(0,0)">
+      <rect y="-1.5" width="14" height="3" rx="1.5" fill="#4e79a7"></rect>
+      <text
+        x="20"
+        dy="0.35em"
+        fill="currentColor"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        a
+      </text>
+    </g>
+    <g transform="translate(44.6,0)">
+      <rect y="-1.5" width="14" height="3" rx="1.5" fill="#f28e2b"></rect>
+      <text
+        x="20"
+        dy="0.35em"
+        fill="currentColor"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        b
+      </text>
+    </g>
+    <g transform="translate(89.2,0)">
+      <rect y="-1.5" width="14" height="3" rx="1.5" fill="#59a14f"></rect>
+      <text
+        x="20"
+        dy="0.35em"
+        fill="currentColor"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        c
+      </text>
+    </g>
+    <g transform="translate(133.8,0)">
+      <rect y="-1.5" width="14" height="3" rx="1.5" fill="#e15759"></rect>
+      <text
+        x="20"
+        dy="0.35em"
+        fill="currentColor"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        d
+      </text>
+    </g>
+  </g>
+  <clipPath id="lc-0librco5669n">
+    <rect x="48" y="0" height="420" width="836"></rect>
+  </clipPath>
+  <g clip-path="url(#lc-0librco5669n)">
+    <g>
+      <path
+        d="M56,181.918L88.8,176.043L121.6,168.793L154.4,172.921L187.2,169.375L220,160.748L252.8,140.214L285.6,145.03L318.4,133.758L351.2,138.203L384,134.71L416.8,126.666L449.6,124.126L482.4,106.767L515.2,107.984L548,99.622L580.8,110.207L613.6,88.667L646.4,91.419L679.2,88.667L712,68.027L744.8,77.553L777.6,49.98L810.4,77.765L843.2,48.71L876,53.05"
+        fill="none"
+        stroke="#4e79a7"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M56,261.038L88.8,249.342L121.6,259.556L154.4,232.935L187.2,252.464L220,237.116L252.8,253.311L285.6,212.348L318.4,228.649L351.2,219.652L384,213.195L416.8,220.657L449.6,224.415L482.4,248.177L515.2,227.273L548,213.777L580.8,219.493L613.6,214.836L646.4,205.31L679.2,209.438L712,214.042L744.8,212.719L777.6,216.635L810.4,192.185L843.2,212.401L876,182.764"
+        fill="none"
+        stroke="#f28e2b"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M56,326.927L88.8,323.381L121.6,319.465L154.4,313.273L187.2,317.189L220,321.211L252.8,319.147L285.6,316.607L318.4,303.482L351.2,308.562L384,318.406L416.8,310.785L449.6,308.086L482.4,306.022L515.2,310.626L548,300.201L580.8,307.874L613.6,297.978L646.4,301.471L679.2,301.1L712,297.29L744.8,299.195L777.6,297.872L810.4,300.306L843.2,287.234L876,293.426"
+        fill="none"
+        stroke="#59a14f"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M56,341.322L88.8,337.723L121.6,337.882L154.4,339.84L187.2,339.734L220,344.391L252.8,337.3L285.6,338.887L318.4,333.701L351.2,342.486L384,339.311L416.8,336.4L449.6,338.517L482.4,331.319L515.2,333.489L548,340.793L580.8,340.846L613.6,335.447L646.4,328.514L679.2,336.241L712,337.617L744.8,337.67L777.6,331.319L810.4,333.966L843.2,335.553L876,337.247"
+        fill="none"
+        stroke="#e15759"
+        stroke-width="2"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      ></path>
+    </g>
+  </g>
+  <g pointer-events="none" style="display: none">
+    <line
+      y1="44"
+      y2="388"
+      stroke="currentColor"
+      stroke-opacity="0.3"
+      x1="843.1999999999999"
+      x2="843.1999999999999"
+    ></line>
+    <circle
+      r="4.5"
+      fill="#4e79a7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="2"
+      cx="843.1999999999999"
+      cy="48.71015384615384"
+    ></circle>
+    <circle
+      r="4.5"
+      fill="#f28e2b"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="2"
+      cx="843.1999999999999"
+      cy="212.40123076923078"
+    ></circle>
+    <circle
+      r="4.5"
+      fill="#59a14f"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="2"
+      cx="843.1999999999999"
+      cy="287.2344615384616"
+    ></circle>
+    <circle
+      r="4.5"
+      fill="#e15759"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="2"
+      cx="843.1999999999999"
+      cy="335.55323076923077"
+    ></circle>
+  </g>
+  <rect
+    x="56"
+    y="44"
+    width="820"
+    height="344"
+    fill="none"
+    pointer-events="all"
+  ></rect>
+</svg>

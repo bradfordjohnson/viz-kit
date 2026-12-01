@@ -1,4 +1,5 @@
 import * as d3 from "npm:d3";
+import {PALETTE, columnsOf, requireColumn, requireValue, createChart, fadeIn} from "./shared.js";
 
 /**
  * Data contract: array of objects, ordered top -> bottom.
@@ -15,8 +16,8 @@ export function funnelChart(data, {
   width = 900,
   barHeight = 56,
   gap = 44,                    // vertical space between bars (holds connector + % label)
-  margin = {top: 16, right: 200, bottom: 16, left: 16},
-  colors = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2"], // repeats if more stages
+  margin = null,               // partial override, e.g. {right: 110}
+  colors = PALETTE,            // repeats if more stages
   bandColor = "#eeeeee",
   bandOpacity = 1,
   pctFormat = d3.format(".0%"),
@@ -24,13 +25,11 @@ export function funnelChart(data, {
   animate = true,
   duration = 700
 } = {}) {
-  const columns = Object.keys(data[0] ?? {});
-  if (!stage || !columns.includes(stage)) {
-    throw new Error(`funnelChart: stage column ${JSON.stringify(stage)} not found; columns are ${columns.join(", ")}`);
-  }
-  if (!value || !columns.includes(value)) {
-    throw new Error(`funnelChart: pass { value: "<column>" }; got ${JSON.stringify(value)}, columns are ${columns.join(", ")}`);
-  }
+  const columns = columnsOf(data);
+  requireColumn("funnelChart", columns, "stage", stage);
+  requireValue("funnelChart", columns, value);
+
+  const m = {top: 16, right: 200, bottom: 16, left: 16, ...margin};
   const rows = data.map((d, i) => ({ i, name: d[stage], v: +d[value] }));
   const top = rows[0].v;
   rows.forEach((d, i) => {
@@ -38,28 +37,16 @@ export function funnelChart(data, {
     d.pctPrev = i ? d.v / rows[i - 1].v : null;
   });
 
-  const innerW = width - margin.left - margin.right;
+  const innerW = width - m.left - m.right;
   const step = barHeight + gap;
-  const height = margin.top + margin.bottom + rows.length * barHeight + (rows.length - 1) * gap;
+  const height = m.top + m.bottom + rows.length * barHeight + (rows.length - 1) * gap;
 
   const w = d3.scaleLinear([0, top], [0, innerW]);
   const color = d3.scaleOrdinal(rows.map((d) => d.name), colors); // cycles automatically
-  const y = (i) => margin.top + i * step;
-  const x0 = (d) => margin.left + (align === "left" ? 0 : (innerW - w(d.v)) / 2);
+  const y = (i) => m.top + i * step;
+  const x0 = (d) => m.left + (align === "left" ? 0 : (innerW - w(d.v)) / 2);
 
-  const root = d3.create("div").style("position", "relative").style("max-width", `${width}px`);
-  const svg = root.append("svg")
-    .attr("viewBox", [0, 0, width, height])
-    .attr("width", "100%")
-    .style("font", "13px system-ui, sans-serif")
-    .style("overflow", "visible");
-
-  const tip = root.append("div")
-    .style("position", "absolute").style("pointer-events", "none").style("opacity", 0)
-    .style("background", "var(--theme-background, #fff)").style("color", "var(--theme-foreground, #111)")
-    .style("border", "1px solid #cbd5e1").style("border-radius", "6px")
-    .style("padding", "6px 10px").style("font-size", "12px")
-    .style("box-shadow", "0 2px 8px rgba(0,0,0,.15)").style("z-index", 10);
+  const {root, svg, tip} = createChart(width, height);
 
   // shaded connectors between consecutive bars
   const bands = svg.append("g").selectAll("path").data(rows.slice(0, -1)).join("path")
@@ -68,8 +55,7 @@ export function funnelChart(data, {
       const yb = y(d.i) + barHeight, yt = y(n.i);
       return `M${x0(d)},${yb} L${x0(d) + w(d.v)},${yb} L${x0(n) + w(n.v)},${yt} L${x0(n)},${yt} Z`;
     })
-    .attr("fill", bandColor)
-    .attr("opacity", animate ? 0 : bandOpacity);
+    .attr("fill", bandColor);
 
   // bars
   const bars = svg.append("g").selectAll("rect").data(rows).join("rect")
@@ -80,20 +66,16 @@ export function funnelChart(data, {
     .attr("rx", 4)
     .attr("fill", (d) => color(d.name))
     .style("cursor", "default")
-    .on("mousemove", (event, d) => {
-      const [mx, my] = d3.pointer(event, root.node());
-      tip.style("opacity", 1).style("left", `${mx + 14}px`).style("top", `${my + 14}px`)
-        .html(`<b>${d.name}</b><br>${valueFormat(d.v)}${valueLabel ? " " + valueLabel : ""}` +
-              (d.pctPrev == null ? "" : `<br>${pctFormat(d.pctPrev)} of previous`));
-    })
-    .on("mouseleave", () => tip.style("opacity", 0));
+    .on("mousemove", (event, d) => tip.show(event,
+      `<b>${d.name}</b><br>${valueFormat(d.v)}${valueLabel ? " " + valueLabel : ""}` +
+      (d.pctPrev == null ? "" : `<br>${pctFormat(d.pctPrev)} of previous`)))
+    .on("mouseleave", tip.hide);
 
   // labels: name on line 1, value on line 2, anchored to bar's right edge
   const labels = svg.append("g").selectAll("text").data(rows).join("text")
     .attr("x", (d) => x0(d) + w(d.v) + 12)
     .attr("y", (d) => y(d.i) + barHeight / 2)
-    .attr("fill", "currentColor")
-    .attr("opacity", animate ? 0 : 1);
+    .attr("fill", "currentColor");
   labels.append("tspan").attr("x", (d) => x0(d) + w(d.v) + 12).attr("dy", "-0.2em")
     .attr("font-weight", 600).text((d) => d.name);
   labels.append("tspan").attr("x", (d) => x0(d) + w(d.v) + 12).attr("dy", "1.3em")
@@ -102,21 +84,20 @@ export function funnelChart(data, {
   // step-to-step % (no box), in the gap. Centered on each bar when centered;
   // when left-aligned, all pinned to the same x so they form a column.
   const pcts = svg.append("g").selectAll("text").data(rows.slice(1)).join("text")
-    .attr("x", (d) => align === "left" ? margin.left : x0(d) + w(d.v) / 2)
+    .attr("x", (d) => align === "left" ? m.left : x0(d) + w(d.v) / 2)
     .attr("y", (d) => y(d.i) - gap / 2)
     .attr("text-anchor", align === "left" ? "start" : "middle")
     .attr("dominant-baseline", "middle")
     .attr("font-size", 12).attr("font-weight", 600).attr("fill", "currentColor")
-    .attr("opacity", animate ? 0 : 1)
     .text((d) => `↓ ${pctFormat(d.pctPrev)}`);
 
   if (animate) {
     bars.transition().duration(duration).delay((d) => d.i * 150).ease(d3.easeCubicOut)
       .attr("x", (d) => x0(d)).attr("width", (d) => w(d.v));
-    bands.transition().duration(duration).delay((d) => d.i * 150 + 250).attr("opacity", bandOpacity);
-    labels.transition().duration(400).delay((d) => d.i * 150 + 300).attr("opacity", 1);
-    pcts.transition().duration(400).delay((d) => d.i * 150 + 300).attr("opacity", 1);
   }
+  fadeIn(bands, animate, {delay: (d) => d.i * 150 + 250, duration, to: bandOpacity});
+  fadeIn(labels, animate, {delay: (d) => d.i * 150 + 300});
+  fadeIn(pcts, animate, {delay: (d) => d.i * 150 + 300});
 
   return root.node();
 }

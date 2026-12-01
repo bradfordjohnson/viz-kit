@@ -1,4 +1,8 @@
 import * as d3 from "npm:d3";
+import {
+  PALETTE, columnsOf, requireColumn, requireOneOf, requireValue,
+  createChart, unitOf, styleAxis, styleGridAxis, axisTitle, drawLegend, spreadLabels, fadeIn
+} from "./shared.js";
 
 const CURVES = {
   linear: d3.curveLinear,
@@ -29,7 +33,7 @@ export function lineChart(data, {
   width = 900,
   height = 420,
   margin = null,               // partial override, e.g. {right: 140}; defaults depend on legend
-  colors = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2"], // repeats if more series
+  colors = PALETTE,            // repeats if more series
   strokeWidth = 2,
   areaOpacity = 0.15,
   showPoints = false,
@@ -41,22 +45,12 @@ export function lineChart(data, {
   animate = true,
   duration = 900
 } = {}) {
-  const columns = Object.keys(data[0] ?? {});
-  if (!x || !columns.includes(x)) {
-    throw new Error(`lineChart: x column ${JSON.stringify(x)} not found; columns are ${columns.join(", ")}`);
-  }
-  if (!value || !columns.includes(value)) {
-    throw new Error(`lineChart: pass { value: "<column>" }; got ${JSON.stringify(value)}, columns are ${columns.join(", ")}`);
-  }
-  if (series && !columns.includes(series)) {
-    throw new Error(`lineChart: series column ${JSON.stringify(series)} not found; columns are ${columns.join(", ")}`);
-  }
-  if (!(curve in CURVES)) {
-    throw new Error(`lineChart: curve must be one of ${Object.keys(CURVES).join(", ")}; got ${JSON.stringify(curve)}`);
-  }
-  if (![ "top", "end", null, false ].includes(legend)) {
-    throw new Error(`lineChart: legend must be "top", "end" or null; got ${JSON.stringify(legend)}`);
-  }
+  const columns = columnsOf(data);
+  requireColumn("lineChart", columns, "x", x);
+  requireValue("lineChart", columns, value);
+  if (series) requireColumn("lineChart", columns, "series", series);
+  requireOneOf("lineChart", "curve", curve, Object.keys(CURVES));
+  requireOneOf("lineChart", "legend", legend, ["top", "end", null, false]);
 
   const hasSeries = !!series;
   const topLegend = hasSeries && legend === "top";
@@ -113,58 +107,23 @@ export function lineChart(data, {
   const lineGen = d3.line().defined(defined).curve(crv).x((p) => xs(p.x)).y((p) => ys(p.v));
   const areaGen = d3.area().defined(defined).curve(crv).x((p) => xs(p.x)).y0(baseline).y1((p) => ys(p.v));
 
-  const root = d3.create("div").style("position", "relative").style("max-width", `${W}px`);
-  const svg = root.append("svg")
-    .attr("viewBox", [0, 0, W, H])
-    .attr("width", "100%")
-    .style("font", "13px system-ui, sans-serif")
-    .style("overflow", "visible");
-
-  const tip = root.append("div")
-    .style("position", "absolute").style("pointer-events", "none").style("opacity", 0)
-    .style("background", "var(--theme-background, #fff)").style("color", "var(--theme-foreground, #111)")
-    .style("border", "1px solid #cbd5e1").style("border-radius", "6px")
-    .style("padding", "6px 10px").style("font-size", "12px")
-    .style("box-shadow", "0 2px 8px rgba(0,0,0,.15)").style("z-index", 10);
-
-  const unit = valueLabel ? " " + valueLabel : "";
+  const {root, svg, tip} = createChart(W, H);
+  const unit = unitOf(valueLabel);
   const tipX = xFormat ?? (isTime ? d3.utcFormat("%b %-d, %Y") : d3.format(".10~g"));
 
-  // ---- y axis (with gridlines)
+  // ---- axes
   const yAxis = svg.append("g").attr("transform", `translate(${m.left},0)`)
     .call(d3.axisLeft(ys).ticks(Math.max(2, Math.floor(innerH / 50))).tickFormat(valueFormat)
       .tickSize(showGrid ? -innerW : 0).tickPadding(8));
-  yAxis.select(".domain").remove();
-  yAxis.selectAll("text").attr("fill", "currentColor").attr("fill-opacity", 0.75).style("font-size", "12px");
-  yAxis.selectAll(".tick line").attr("stroke", "currentColor").attr("stroke-opacity", gridOpacity);
+  styleGridAxis(yAxis, gridOpacity);
 
-  // ---- x axis
   const xAxis = svg.append("g").attr("transform", `translate(0,${H - m.bottom})`)
     .call(d3.axisBottom(xs).ticks(Math.max(2, Math.floor(innerW / 90))).tickFormat(xFormat)
       .tickSizeOuter(0).tickPadding(8));
-  xAxis.selectAll("text").attr("fill", "currentColor").attr("fill-opacity", 0.75).style("font-size", "12px");
-  xAxis.selectAll("line, path").attr("stroke", "currentColor").attr("stroke-opacity", 0.3);
+  styleAxis(xAxis);
 
-  if (axisLabel) {
-    svg.append("text")
-      .attr("x", 4).attr("y", m.top - 12)
-      .attr("text-anchor", "start")
-      .attr("fill", "currentColor").attr("fill-opacity", 0.75)
-      .style("font-size", "12px").text(axisLabel);
-  }
-
-  // ---- legend (top)
-  if (topLegend) {
-    const lg = svg.append("g").attr("transform", `translate(${m.left},12)`);
-    let lx = 0;
-    names.forEach((n) => {
-      const g = lg.append("g").attr("transform", `translate(${lx},0)`);
-      g.append("rect").attr("y", -1.5).attr("width", 14).attr("height", 3).attr("rx", 1.5).attr("fill", color(n));
-      g.append("text").attr("x", 20).attr("dy", "0.35em")
-        .attr("fill", "currentColor").attr("fill-opacity", 0.75).style("font-size", "12px").text(n);
-      lx += 20 + String(n).length * 6.6 + 18;       // approximate text width
-    });
-  }
+  axisTitle(svg, axisLabel, {x: 4, y: m.top - 12});
+  if (topLegend) drawLegend(svg, names, color, {x: m.left, shape: "line"});
 
   // ---- plot group, clipped so the lines can be revealed left to right
   const clipId = `lc-${Math.random().toString(36).slice(2)}`;
@@ -204,17 +163,8 @@ export function lineChart(data, {
       const dp = r.pts.filter(defined);
       const last = dp[dp.length - 1];
       return last ? {row: r, last, y: ys(last.v)} : null;
-    }).filter(Boolean).sort((a, b) => a.y - b.y);
-
-    const gapY = 30, lo = m.top, hi = H - m.bottom;
-    items.forEach((d, i) => {
-      d.ly = Math.max(d.y, lo);
-      if (i && d.ly - items[i - 1].ly < gapY) d.ly = items[i - 1].ly + gapY;
-    });
-    for (let i = items.length - 1; i >= 0; i--) {
-      const limit = i === items.length - 1 ? hi : items[i + 1].ly - gapY;
-      items[i].ly = Math.min(items[i].ly, limit);
-    }
+    }).filter(Boolean);
+    spreadLabels(items, {gap: 30, lo: m.top, hi: H - m.bottom});
 
     plot.append("g").selectAll("circle").data(items).join("circle")
       .attr("cx", (d) => xs(d.last.x)).attr("cy", (d) => d.y).attr("r", 3.5)
@@ -223,13 +173,12 @@ export function lineChart(data, {
     const lx = W - m.right + 10;
     const labels = svg.append("g").selectAll("text").data(items).join("text")
       .attr("x", lx).attr("y", (d) => d.ly)
-      .attr("fill", "currentColor")
-      .attr("opacity", animate ? 0 : 1);
+      .attr("fill", "currentColor");
     labels.append("tspan").attr("x", lx).attr("dy", "-0.2em")
       .attr("font-weight", 600).text((d) => d.row.name);
     labels.append("tspan").attr("x", lx).attr("dy", "1.3em")
       .attr("fill-opacity", 0.75).text((d) => valueFormat(d.last.v));
-    if (animate) labels.transition().duration(400).delay(duration * 0.7).attr("opacity", 1);
+    fadeIn(labels, animate, {delay: duration * 0.7});
   }
 
   // ---- hover: vertical rule, a dot on every line, one shared tooltip
@@ -244,7 +193,7 @@ export function lineChart(data, {
     .attr("r", 4.5).attr("fill", (r) => color(r.name))
     .attr("stroke", "var(--theme-background, #fff)").attr("stroke-width", 2);
 
-  const hide = () => { focus.style("display", "none"); tip.style("opacity", 0); };
+  const hide = () => { focus.style("display", "none"); tip.hide(); };
 
   svg.append("rect")
     .attr("x", m.left).attr("y", m.top).attr("width", innerW).attr("height", innerH)
@@ -265,11 +214,7 @@ export function lineChart(data, {
       const body = hits.slice().sort((a, b) => d3.descending(a.p.v, b.p.v))
         .map((h) => `<br>${hasSeries ? dot(color(h.r.name)) + h.r.name + ": " : ""}${valueFormat(h.p.v)}${unit}`)
         .join("");
-      const [mx, my] = d3.pointer(event, root.node());
-      tip.html(`<b>${tipX(hits[0].p.x)}</b>${body}`).style("opacity", 1);
-      const tw = tip.node().offsetWidth;                          // flip to the left near the right edge
-      const left = mx + 14 + tw > root.node().clientWidth ? mx - 14 - tw : mx + 14;
-      tip.style("left", `${left}px`).style("top", `${my + 14}px`);
+      tip.show(event, `<b>${tipX(hits[0].p.x)}</b>${body}`);
     })
     .on("pointerleave", hide);
 

@@ -1,4 +1,8 @@
 import * as d3 from "npm:d3";
+import {
+  PALETTE, columnsOf, requireColumn, requireOneOf, requireValue,
+  createChart, unitOf, styleAxis, axisTitle, fadeIn
+} from "./shared.js";
 
 /**
  * Data contract: array of objects, one row per observation.
@@ -24,7 +28,7 @@ export function raincloudChart(data, {
   domain = null,               // [min, max]; defaults to the nice()'d extent of all values
   bandwidth = null,            // number, or null for Silverman's rule per group
   densityScale = "shared",     // "shared" (comparable areas) | "group" (each cloud fills its thickness)
-  colors = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2"], // repeats if more groups
+  colors = PALETTE,            // repeats if more groups
   cloudOpacity = 0.55,
   pointRadius = 3,
   pointOpacity = 0.6,
@@ -36,16 +40,11 @@ export function raincloudChart(data, {
   animate = true,
   duration = 700
 } = {}) {
-  const columns = Object.keys(data[0] ?? {});
-  if (!value || !columns.includes(value)) {
-    throw new Error(`raincloudChart: pass { value: "<column>" }; got ${JSON.stringify(value)}, columns are ${columns.join(", ")}`);
-  }
-  if (group && !columns.includes(group)) {
-    throw new Error(`raincloudChart: group column ${JSON.stringify(group)} not found; columns are ${columns.join(", ")}`);
-  }
-  if (!["horizontal", "vertical"].includes(orient)) {
-    throw new Error(`raincloudChart: orient must be "horizontal" or "vertical"; got ${JSON.stringify(orient)}`);
-  }
+  const columns = columnsOf(data);
+  requireValue("raincloudChart", columns, value);
+  if (group) requireColumn("raincloudChart", columns, "group", group);
+  requireOneOf("raincloudChart", "orient", orient, ["horizontal", "vertical"]);
+
   const vertical = orient === "vertical";
   const m = {
     ...(vertical
@@ -110,26 +109,8 @@ export function raincloudChart(data, {
   const Y = (val, c) => (vertical ? vs(val) : c);               // (value, cross) -> screen y
   const dScale = (r) => d3.scaleLinear([0, densityScale === "shared" ? sharedMax : r.maxDens], [0, cloudHeight]);
 
-  const root = d3.create("div").style("position", "relative").style("max-width", `${W}px`);
-  const svg = root.append("svg")
-    .attr("viewBox", [0, 0, W, H])
-    .attr("width", "100%")
-    .style("font", "13px system-ui, sans-serif")
-    .style("overflow", "visible");
-
-  const tip = root.append("div")
-    .style("position", "absolute").style("pointer-events", "none").style("opacity", 0)
-    .style("background", "var(--theme-background, #fff)").style("color", "var(--theme-foreground, #111)")
-    .style("border", "1px solid #cbd5e1").style("border-radius", "6px")
-    .style("padding", "6px 10px").style("font-size", "12px")
-    .style("box-shadow", "0 2px 8px rgba(0,0,0,.15)").style("z-index", 10);
-
-  const unit = valueLabel ? " " + valueLabel : "";
-  const showTip = (event, html) => {
-    const [mx, my] = d3.pointer(event, root.node());
-    tip.style("opacity", 1).style("left", `${mx + 14}px`).style("top", `${my + 14}px`).html(html);
-  };
-  const hideTip = () => tip.style("opacity", 0);
+  const {root, svg, tip} = createChart(W, H);
+  const unit = unitOf(valueLabel);
   const statsHtml = (r) =>
     `${r.name ? `<b>${r.name}</b><br>` : ""}n = ${d3.format(",")(r.n)}` +
     `<br>median ${valueFormat(r.med)}${unit}` +
@@ -145,15 +126,10 @@ export function raincloudChart(data, {
     axis.attr("transform", `translate(0,${H - m.bottom + 8})`)
       .call(d3.axisBottom(vs).ticks(Math.max(2, Math.floor((W - m.left - m.right) / 90))).tickFormat(valueFormat).tickSizeOuter(0));
   }
-  axis.selectAll("text").attr("fill", "currentColor").attr("fill-opacity", 0.75).style("font-size", "12px");
-  axis.selectAll("line, path").attr("stroke", "currentColor").attr("stroke-opacity", 0.3);
-  if (axisLabel) {
-    svg.append("text")
-      .attr("x", vertical ? 4 : W - m.right).attr("y", vertical ? m.top - 12 : H - 4)
-      .attr("text-anchor", vertical ? "start" : "end")
-      .attr("fill", "currentColor").attr("fill-opacity", 0.75)
-      .style("font-size", "12px").text(axisLabel);
-  }
+  styleAxis(axis);
+  axisTitle(svg, axisLabel, {
+    x: vertical ? 4 : W - m.right, y: vertical ? m.top - 12 : H - 4, anchor: vertical ? "start" : "end"
+  });
 
   // ---- group labels: name on line 1, n on line 2
   //      horizontal: left of each cloud; vertical: centered under each column
@@ -163,13 +139,12 @@ export function raincloudChart(data, {
       .attr("x", lx)
       .attr("y", (r) => (vertical ? H - m.bottom + 22 : baseC(r) - 4))
       .attr("text-anchor", vertical ? "middle" : "end")
-      .attr("fill", "currentColor")
-      .attr("opacity", animate ? 0 : 1);
+      .attr("fill", "currentColor");
     labels.append("tspan").attr("x", lx).attr("dy", vertical ? "0" : "-0.2em")
       .attr("font-weight", 600).text((r) => r.name);
     labels.append("tspan").attr("x", lx).attr("dy", "1.3em")
       .attr("fill-opacity", 0.75).text((r) => `n = ${d3.format(",")(r.n)}`);
-    if (animate) labels.transition().duration(400).delay((r) => r.i * 150 + 300).attr("opacity", 1);
+    fadeIn(labels, animate, {delay: (r) => r.i * 150 + 300});
   }
 
   // ---- cloud (half violin)
@@ -189,8 +164,8 @@ export function raincloudChart(data, {
       .attr("stroke", (r) => color(r.name))
       .attr("stroke-width", 1.25)
       .style("cursor", "default")
-      .on("mousemove", (event, r) => showTip(event, statsHtml(r)))
-      .on("mouseleave", hideTip);
+      .on("mousemove", (event, r) => tip.show(event, statsHtml(r)))
+      .on("mouseleave", tip.hide);
 
     if (animate) {
       clouds.transition().duration(duration).delay((r) => r.i * 150).ease(d3.easeCubicOut)
@@ -207,10 +182,9 @@ export function raincloudChart(data, {
     };
 
     const boxes = svg.append("g").selectAll("g").data(rows).join("g")
-      .attr("opacity", animate ? 0 : 1)
       .style("cursor", "default")
-      .on("mousemove", (event, r) => showTip(event, statsHtml(r)))
-      .on("mouseleave", hideTip);
+      .on("mousemove", (event, r) => tip.show(event, statsHtml(r)))
+      .on("mouseleave", tip.hide);
 
     boxes.append("line")
       .attr("x1", (r) => X(r.lo, mid(r))).attr("x2", (r) => X(r.hi, mid(r)))
@@ -228,7 +202,7 @@ export function raincloudChart(data, {
       .attr("y1", (r) => Y(r.med, boxC(r))).attr("y2", (r) => Y(r.med, boxC(r) + boxHeight))
       .attr("stroke", "var(--theme-background, #fff)").attr("stroke-width", 2);
 
-    if (animate) boxes.transition().duration(400).delay((r) => r.i * 150 + 300).attr("opacity", 1);
+    fadeIn(boxes, animate, {delay: (r) => r.i * 150 + 300});
   }
 
   // ---- rain (jittered points)
@@ -242,14 +216,12 @@ export function raincloudChart(data, {
     const rain = svg.append("g").selectAll("circle").data(pts).join("circle")
       .attr("cx", (d) => X(d.v, d.c)).attr("cy", (d) => Y(d.v, d.c)).attr("r", pointRadius)
       .attr("fill", (d) => color(d.r.name))
-      .attr("fill-opacity", animate ? 0 : pointOpacity)
+      .attr("fill-opacity", pointOpacity)
       .on("mousemove", (event, d) =>
-        showTip(event, `${d.r.name ? `<b>${d.r.name}</b><br>` : ""}${valueFormat(d.v)}${unit}`))
-      .on("mouseleave", hideTip);
+        tip.show(event, `${d.r.name ? `<b>${d.r.name}</b><br>` : ""}${valueFormat(d.v)}${unit}`))
+      .on("mouseleave", tip.hide);
 
-    if (animate) {
-      rain.transition().duration(400).delay((d) => d.r.i * 150 + 300).attr("opacity", null).attr("fill-opacity", pointOpacity);
-    }
+    fadeIn(rain, animate, {delay: (d) => d.r.i * 150 + 300});
   }
 
   return root.node();

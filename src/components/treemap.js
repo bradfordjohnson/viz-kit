@@ -1,4 +1,8 @@
 import * as d3 from "npm:d3";
+import {
+  PALETTE, columnsOf, requireColumn, requireOneOf, requireValue,
+  createChart, unitOf, truncate, ink, fadeIn
+} from "./shared.js";
 
 const TILES = {
   squarify: d3.treemapSquarify,
@@ -33,33 +37,20 @@ export function treemapChart(data, {
   showGroupLabels = true,
   showLabels = true,           // tile names (hidden on tiles too small to fit them)
   showValues = true,           // value under each tile name (hidden if it doesn't fit)
-  colors = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2"], // repeats if more groups
+  colors = PALETTE,            // repeats if more groups
   valueFormat = d3.format(","),
   pctFormat = d3.format(".1%"),
   animate = true,
   duration = 700
 } = {}) {
-  const columns = Object.keys(data[0] ?? {});
+  const columns = columnsOf(data);
   const keys = group == null ? [] : [].concat(group);
-  if (!name || !columns.includes(name)) {
-    throw new Error(`treemapChart: name column ${JSON.stringify(name)} not found; columns are ${columns.join(", ")}`);
-  }
-  if (!value || !columns.includes(value)) {
-    throw new Error(`treemapChart: pass { value: "<column>" }; got ${JSON.stringify(value)}, columns are ${columns.join(", ")}`);
-  }
-  const badKey = keys.find((k) => !columns.includes(k));
-  if (badKey !== undefined) {
-    throw new Error(`treemapChart: group column ${JSON.stringify(badKey)} not found; columns are ${columns.join(", ")}`);
-  }
-  if (!(tile in TILES)) {
-    throw new Error(`treemapChart: tile must be one of ${Object.keys(TILES).join(", ")}; got ${JSON.stringify(tile)}`);
-  }
-  if (![null, "asc", "desc"].includes(sort)) {
-    throw new Error(`treemapChart: sort must be null, "asc" or "desc"; got ${JSON.stringify(sort)}`);
-  }
-  if (![null, "group", "name", "value"].includes(colorBy)) {
-    throw new Error(`treemapChart: colorBy must be null, "group", "name" or "value"; got ${JSON.stringify(colorBy)}`);
-  }
+  requireColumn("treemapChart", columns, "name", name);
+  requireValue("treemapChart", columns, value);
+  for (const k of keys) requireColumn("treemapChart", columns, "group", k);
+  requireOneOf("treemapChart", "tile", tile, Object.keys(TILES));
+  requireOneOf("treemapChart", "sort", sort, [null, "asc", "desc"]);
+  requireOneOf("treemapChart", "colorBy", colorBy, [null, "group", "name", "value"]);
   if (colorBy === "group" && !keys.length) {
     throw new Error(`treemapChart: colorBy "group" needs a group column`);
   }
@@ -104,24 +95,11 @@ export function treemapChart(data, {
   const light = d3.interpolateRgb(colors[0], "#ffffff")(0.8);
   const seq = d3.scaleSequential(d3.interpolateRgb(light, colors[0])).domain(d3.extent(leaves, (d) => d.value));
   const fillOf = (d) => (by === "value" ? seq(d.value) : ordinal(catOf(d)));
-  const ink = (c) => (d3.lab(c).l > 62 ? "#111" : "#fff");               // readable text on any fill
 
-  const root = d3.create("div").style("position", "relative").style("max-width", `${W}px`);
-  const svg = root.append("svg")
-    .attr("viewBox", [0, 0, W, H])
-    .attr("width", "100%")
-    .style("font", "13px system-ui, sans-serif")
-    .style("overflow", "visible");
+  const {root, svg, tip} = createChart(W, H);
   const g = svg.append("g").attr("transform", `translate(${m.left},${m.top})`);
 
-  const tip = root.append("div")
-    .style("position", "absolute").style("pointer-events", "none").style("opacity", 0)
-    .style("background", "var(--theme-background, #fff)").style("color", "var(--theme-foreground, #111)")
-    .style("border", "1px solid #cbd5e1").style("border-radius", "6px")
-    .style("padding", "6px 10px").style("font-size", "12px")
-    .style("box-shadow", "0 2px 8px rgba(0,0,0,.15)").style("z-index", 10);
-
-  const unit = valueLabel ? " " + valueLabel : "";
+  const unit = unitOf(valueLabel);
   const tipHtml = (d) => {
     const path = d.ancestors().reverse().slice(1, -1).map((a) => a.data.name).join(" › ");
     const p = d.parent;
@@ -136,9 +114,8 @@ export function treemapChart(data, {
     .attr("x", (d) => d.x0).attr("y", (d) => d.y0)
     .attr("width", (d) => d.x1 - d.x0).attr("height", (d) => d.y1 - d.y0)
     .attr("rx", radius + 2)
-    .attr("fill", "currentColor").attr("fill-opacity", 0.05)
-    .attr("opacity", animate ? 0 : 1);
-  if (animate) panelSel.transition().duration(400).attr("opacity", 1);
+    .attr("fill", "currentColor").attr("fill-opacity", 0.05);
+  fadeIn(panelSel, animate);
 
   // ---- tiles
   const cells = g.append("g").selectAll("rect").data(leaves).join("rect")
@@ -151,15 +128,11 @@ export function treemapChart(data, {
     .style("cursor", "default")
     .on("mousemove", (event, d) => {
       d3.select(event.currentTarget).attr("stroke", "currentColor").attr("stroke-opacity", 0.6).attr("stroke-width", 1.5);
-      const [mx, my] = d3.pointer(event, root.node());
-      tip.html(tipHtml(d)).style("opacity", 1);
-      const tw = tip.node().offsetWidth;                              // flip to the left near the right edge
-      const left = mx + 14 + tw > root.node().clientWidth ? mx - 14 - tw : mx + 14;
-      tip.style("left", `${left}px`).style("top", `${my + 14}px`);
+      tip.show(event, tipHtml(d));
     })
     .on("mouseleave", (event) => {
       d3.select(event.currentTarget).attr("stroke", null);
-      tip.style("opacity", 0);
+      tip.hide();
     });
 
   if (animate) {
@@ -176,12 +149,11 @@ export function treemapChart(data, {
       const fs = w >= 160 && h >= 90 ? 14 : 12, cw = fs * 0.6, pad = 8;
       const maxChars = Math.floor((w - pad * 2) / cw);
       if (maxChars < 4 || h < fs + pad * 2) continue;
-      const s = String(d.data.name);
       const vt = valueFormat(d.value);
       const showV = showValues && h >= fs * 2 + pad * 2 + 2 && vt.length * cw <= w - pad * 2;
       labs.push({
         d, fs, vt: showV ? vt : null,
-        text: s.length > maxChars ? s.slice(0, maxChars - 1) + "…" : s,
+        text: truncate(String(d.data.name), maxChars),
         fill: ink(fillOf(d)), x: d.x0 + pad, y: d.y0 + pad + fs * 0.85
       });
     }
@@ -189,12 +161,11 @@ export function treemapChart(data, {
     const tileLabels = g.append("g").selectAll("text").data(labs).join("text")
       .attr("x", (l) => l.x).attr("y", (l) => l.y)
       .attr("font-size", (l) => l.fs).attr("fill", (l) => l.fill)
-      .attr("pointer-events", "none")
-      .attr("opacity", animate ? 0 : 1);
+      .attr("pointer-events", "none");
     tileLabels.append("tspan").attr("x", (l) => l.x).attr("font-weight", 600).text((l) => l.text);
     tileLabels.filter((l) => l.vt).append("tspan")
       .attr("x", (l) => l.x).attr("dy", "1.35em").attr("fill-opacity", 0.85).text((l) => l.vt);
-    if (animate) tileLabels.transition().duration(350).delay((l) => stagger(l.d) + duration * 0.6).attr("opacity", 1);
+    fadeIn(tileLabels, animate, {delay: (l) => stagger(l.d) + duration * 0.6, duration: 350});
   }
 
   // ---- group labels: name, then the group total in a dimmer weight
@@ -207,7 +178,7 @@ export function treemapChart(data, {
       const s = String(d.data.name);
       const vt = valueFormat(d.value);
       heads.push({
-        text: s.length > maxChars ? s.slice(0, maxChars - 1) + "…" : s,
+        text: truncate(s, maxChars),
         vt: s.length <= maxChars && (s.length + vt.length + 2) * cw <= w - 16 ? vt : null,
         x: d.x0 + 8, y: d.y0 + headerHeight / 2
       });
@@ -216,11 +187,10 @@ export function treemapChart(data, {
     const headSel = g.append("g").selectAll("text").data(heads).join("text")
       .attr("x", (h) => h.x).attr("y", (h) => h.y)
       .attr("dominant-baseline", "middle").attr("font-size", 12)
-      .attr("fill", "currentColor").attr("pointer-events", "none")
-      .attr("opacity", animate ? 0 : 1);
+      .attr("fill", "currentColor").attr("pointer-events", "none");
     headSel.append("tspan").attr("font-weight", 600).text((h) => h.text);
     headSel.filter((h) => h.vt).append("tspan").attr("dx", 8).attr("fill-opacity", 0.6).text((h) => h.vt);
-    if (animate) headSel.transition().duration(400).attr("opacity", 1);
+    fadeIn(headSel, animate);
   }
 
   return root.node();

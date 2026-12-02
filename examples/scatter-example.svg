@@ -1,0 +1,988 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+  viewBox="0,0,900,480"
+  width="100%"
+  style="
+    font:
+      13px system-ui,
+      sans-serif;
+    overflow: visible;
+  "
+>
+  <g
+    transform="translate(56,0)"
+    fill="none"
+    font-size="10"
+    font-family="sans-serif"
+    text-anchor="end"
+  >
+    <g class="tick" opacity="1" transform="translate(0,401.99999999999994)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        40
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,334)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        50
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,266)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        60
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,198)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        70
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,130)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        80
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(0,62.000000000000014)">
+      <line stroke="currentColor" x2="820" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        x="-8"
+        dy="0.32em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        90
+      </text>
+    </g>
+  </g>
+  <g
+    transform="translate(0,436)"
+    fill="none"
+    font-size="10"
+    font-family="sans-serif"
+    text-anchor="middle"
+  >
+    <path
+      class="domain"
+      stroke="currentColor"
+      d="M56,-408V0H876V-408"
+      stroke-opacity="0.3"
+    ></path>
+    <g class="tick" opacity="1" transform="translate(56,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        0
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(138,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        1
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(220.00000000000003,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        2
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(302,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        3
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(384.00000000000006,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        4
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(466,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        5
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(548,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        6
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(629.9999999999999,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        7
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(712.0000000000001,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        8
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(794,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        9
+      </text>
+    </g>
+    <g class="tick" opacity="1" transform="translate(876,0)">
+      <line stroke="currentColor" y2="-408" stroke-opacity="0.1"></line>
+      <text
+        fill="currentColor"
+        y="8"
+        dy="0.71em"
+        fill-opacity="0.75"
+        style="font-size: 12px"
+      >
+        10
+      </text>
+    </g>
+  </g>
+  <g>
+    <path
+      d="M56,381.192L69.53,375.866L83.06,370.54L96.59,365.214L110.12,359.887L123.65,354.561L137.18,349.235L150.71,343.909L164.24,338.583L177.77,333.257L191.3,327.931L204.83,322.604L218.36,317.278L231.89,311.952L245.42,306.626L258.95,301.3L272.48,295.974L286.01,290.648L299.54,285.321L313.07,279.995L326.6,274.669L340.13,269.343L353.66,264.017L367.19,258.691L380.72,253.365L394.25,248.038L407.78,242.712L421.31,237.386L434.84,232.06L448.37,226.734L461.9,221.408L475.43,216.082L488.96,210.755L502.49,205.429L516.02,200.103L529.55,194.777L543.08,189.451L556.61,184.125L570.14,178.799L583.67,173.473L597.2,168.146L610.73,162.82L624.26,157.494L637.79,152.168L651.32,146.842L664.85,141.516L678.38,136.19L691.91,130.863L705.44,125.537L718.97,120.211L732.5,114.885L746.03,109.559L759.56,104.233L773.09,98.907L786.62,93.58L800.15,88.254L813.68,82.928L827.21,77.602L840.74,72.276L854.27,66.95L867.8,61.624"
+      fill="none"
+      stroke="#4e79a7"
+      stroke-width="1.5"
+      stroke-dasharray="6 4"
+      pointer-events="none"
+      opacity="1"
+    ></path>
+  </g>
+  <g>
+    <circle
+      cx="252.79999999999998"
+      cy="334"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="507"
+      cy="245.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="769.3999999999999"
+      cy="130"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="695.6"
+      cy="136.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="367.6"
+      cy="211.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="761.2"
+      cy="82.39999999999998"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="580.8"
+      cy="164"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="375.79999999999995"
+      cy="272.79999999999995"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="80.6"
+      cy="368.00000000000006"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="671"
+      cy="150.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="187.2"
+      cy="354.40000000000003"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="703.8000000000001"
+      cy="82.39999999999998"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="498.8"
+      cy="266"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="662.8"
+      cy="204.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="621.8000000000001"
+      cy="48.40000000000002"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="802.1999999999999"
+      cy="75.60000000000002"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="195.39999999999998"
+      cy="340.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="351.20000000000005"
+      cy="374.79999999999995"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="285.59999999999997"
+      cy="327.2"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="310.2"
+      cy="198"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="548"
+      cy="164"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="244.6"
+      cy="327.2"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="392.2"
+      cy="279.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="433.2"
+      cy="245.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="351.20000000000005"
+      cy="286.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="539.8000000000001"
+      cy="184.39999999999998"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="695.6"
+      cy="96"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="802.1999999999999"
+      cy="96"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="777.6000000000001"
+      cy="68.79999999999998"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="867.8"
+      cy="28"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="146.20000000000002"
+      cy="279.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="457.80000000000007"
+      cy="245.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="269.20000000000005"
+      cy="300"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="220.00000000000003"
+      cy="293.20000000000005"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="203.60000000000002"
+      cy="279.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="375.79999999999995"
+      cy="266"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="203.60000000000002"
+      cy="347.59999999999997"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="580.8"
+      cy="150.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="605.4000000000001"
+      cy="48.40000000000002"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="56"
+      cy="408.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="400.40000000000003"
+      cy="327.2"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="671"
+      cy="62.000000000000014"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="277.4"
+      cy="252.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="457.80000000000007"
+      cy="286.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="785.8"
+      cy="123.19999999999997"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="187.2"
+      cy="320.40000000000003"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="293.8"
+      cy="306.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="597.1999999999999"
+      cy="150.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="211.8"
+      cy="238.79999999999998"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="531.6"
+      cy="272.79999999999995"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="646.4"
+      cy="157.2"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="662.8"
+      cy="150.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="97"
+      cy="354.40000000000003"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="703.8000000000001"
+      cy="150.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="400.40000000000003"
+      cy="286.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="753"
+      cy="164"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="310.2"
+      cy="266"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="203.60000000000002"
+      cy="232"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="843.1999999999999"
+      cy="68.79999999999998"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="400.40000000000003"
+      cy="306.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="138"
+      cy="313.59999999999997"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="490.6"
+      cy="266"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="179"
+      cy="374.79999999999995"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="810.4"
+      cy="102.80000000000001"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="416.80000000000007"
+      cy="225.2"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="261"
+      cy="313.59999999999997"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="433.2"
+      cy="259.2"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="457.80000000000007"
+      cy="279.6"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="498.8"
+      cy="232"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="179"
+      cy="272.79999999999995"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="712.0000000000001"
+      cy="34.80000000000002"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="400.40000000000003"
+      cy="218.4"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="367.6"
+      cy="313.59999999999997"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="302"
+      cy="204.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="269.20000000000005"
+      cy="306.8"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="564.4"
+      cy="232"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="342.99999999999994"
+      cy="266"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="761.2"
+      cy="62.000000000000014"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="810.4"
+      cy="82.39999999999998"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+    <circle
+      cx="384.00000000000006"
+      cy="225.2"
+      r="4"
+      fill="#4e79a7"
+      fill-opacity="0.7"
+      stroke="var(--theme-background, #fff)"
+      stroke-width="1"
+    ></circle>
+  </g>
+  <circle
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    pointer-events="none"
+    style="display: none"
+    cx="753"
+    cy="164"
+    r="6.5"
+  ></circle>
+  <rect
+    x="56"
+    y="28"
+    width="820"
+    height="408"
+    fill="none"
+    pointer-events="all"
+  ></rect>
+</svg>

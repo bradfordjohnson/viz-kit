@@ -4,6 +4,8 @@ import { raincloudChart } from "./components/raincloud.js";
 import { funnelChart } from "./components/funnel.js";
 import { lineChart } from "./components/line.js";
 import { treemapChart } from "./components/treemap.js";
+import { scatterChart } from "./components/scatter.js";
+import { heatmapChart } from "./components/heatmap.js";
 
 // ---------------------------------------------------------------------------
 // Shared setup
@@ -18,6 +20,8 @@ const raincloudCard = sized(raincloudChart);
 const funnelCard = sized(funnelChart);
 const lineCard = sized(lineChart);
 const treemapCard = sized(treemapChart);
+const scatterCard = sized(scatterChart);
+const heatmapCard = sized(heatmapChart);
 
 // Palette for the custom-color examples. Charts with fewer groups use the first few.
 const accent = ["#6366f1", "#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#06b6d4", "#64748b"];
@@ -114,6 +118,75 @@ const population = nestedRows({
     Americas: { "United States": 335, Brazil: 216, Mexico: 128 },
     Europe: { Russia: 144, Germany: 84 },
 }, "continent", "country", "people");
+
+// Scatter: hours studied vs exam score
+const hoursStudied = d3.randomUniform.source(d3.randomLcg(3))(0, 10);
+const scoreNoise = normal(11)(0, 7);
+export const study = d3.range(80).map(() => {
+    const hours = hoursStudied();
+    return {
+        hours: +hours.toFixed(1),
+        score: Math.round(Math.min(100, Math.max(0, 45 + 4.5 * hours + scoreNoise()))),
+    };
+});
+
+// Scatter: marketing channels (spend in $K, signups, attributed revenue in $K)
+export const channels = [
+    { channel: "Search ads", type: "Paid", spend: 120, signups: 940, revenue: 310 },
+    { channel: "Social ads", type: "Paid", spend: 90, signups: 520, revenue: 140 },
+    { channel: "Display", type: "Paid", spend: 60, signups: 180, revenue: 40 },
+    { channel: "Sponsorships", type: "Paid", spend: 45, signups: 120, revenue: 55 },
+    { channel: "SEO", type: "Organic", spend: 30, signups: 880, revenue: 360 },
+    { channel: "Blog", type: "Organic", spend: 18, signups: 420, revenue: 120 },
+    { channel: "Community", type: "Organic", spend: 12, signups: 260, revenue: 95 },
+    { channel: "Newsletter", type: "Organic", spend: 8, signups: 310, revenue: 150 },
+    { channel: "Affiliates", type: "Partner", spend: 55, signups: 410, revenue: 205 },
+    { channel: "Integrations", type: "Partner", spend: 25, signups: 360, revenue: 230 },
+    { channel: "Resellers", type: "Partner", spend: 70, signups: 300, revenue: 180 },
+    { channel: "Events", type: "Partner", spend: 80, signups: 150, revenue: 90 },
+];
+
+// Scatter: API endpoints, request volume vs p95 latency (log-log)
+const rpmExponent = d3.randomUniform.source(d3.randomLcg(5))(1, 5);
+const latencyNoise = normal(9)(0, 0.18);
+const endpoints = d3.range(60).map((i) => {
+    const rpm = Math.round(10 ** rpmExponent());
+    return {
+        endpoint: `/v1/route-${i + 1}`,
+        rpm,
+        latency: Math.round(40 * rpm ** 0.18 * Math.exp(latencyNoise())),
+    };
+});
+
+// Heatmap: weekly retention by signup cohort (a triangle: newer cohorts have fewer weeks)
+const cohortJitter = normal(3)(0, 0.01);
+export const cohortRetention = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"].flatMap((cohort, i) =>
+    d3.range(8 - i).map((week) => {
+        const floor = 0.18 + 0.025 * i;
+        const decay = 0.5 - 0.03 * i;
+        const base = floor + (1 - floor) * Math.exp(-decay * week);
+        return { cohort, week, retained: week === 0 ? 1 : +(base + cohortJitter()).toFixed(3) };
+    }));
+
+// Heatmap: sessions by weekday and hour
+const hourNoise = normal(13)(0, 6);
+const activity = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].flatMap((day, di) =>
+    d3.range(24).map((hour) => {
+        const workday = di < 5 ? 1 : 0.45;
+        const peak = Math.exp(-((hour - 14) ** 2) / 30) + 0.6 * Math.exp(-((hour - 10) ** 2) / 12);
+        return { day, hour, sessions: Math.max(0, Math.round(10 + 120 * workday * peak + hourNoise())) };
+    }));
+
+// Heatmap: correlation matrix (symmetric)
+const metricNames = ["Sessions", "Signups", "Revenue", "Churn", "NPS"];
+const correlation = [
+    [1.00, 0.82, 0.64, -0.38, 0.21],
+    [0.82, 1.00, 0.71, -0.45, 0.33],
+    [0.64, 0.71, 1.00, -0.52, 0.41],
+    [-0.38, -0.45, -0.52, 1.00, -0.67],
+    [0.21, 0.33, 0.41, -0.67, 1.00],
+];
+const correlations = metricNames.flatMap((a, i) => metricNames.map((b, j) => ({ a, b, r: correlation[i][j] })));
 
 // ---------------------------------------------------------------------------
 // Bar
@@ -293,4 +366,75 @@ export const exampleStyledTreemapChart = () =>
         radius: 8,
         showValues: false,
         colors: accent,
+    });
+
+// ---------------------------------------------------------------------------
+// Scatter
+// ---------------------------------------------------------------------------
+
+export const exampleScatterChart = () =>
+    scatterCard(study, {
+        x: "hours",
+        y: "score",
+        trend: "linear",
+        xLabel: "Hours studied →",
+        yLabel: "Exam score ↑",
+    });
+
+export const exampleBubbleScatterChart = () =>
+    scatterCard(channels, {
+        x: "spend",
+        y: "signups",
+        series: "type",
+        size: "revenue",
+        label: "channel",
+        showLabels: 4,
+        xLabel: "Spend ($K) →",
+        yLabel: "Signups ↑",
+    });
+
+export const exampleLogScatterChart = () =>
+    scatterCard(endpoints, {
+        x: "rpm",
+        y: "latency",
+        label: "endpoint",
+        showLabels: 3,
+        trend: "linear",
+        xScale: "log",
+        yScale: "log",
+        xLabel: "Requests per minute →",
+        yLabel: "p95 latency (ms) ↑",
+    });
+
+// ---------------------------------------------------------------------------
+// Heatmap
+// ---------------------------------------------------------------------------
+
+export const exampleHeatmapChart = () =>
+    heatmapCard(cohortRetention, {
+        x: "week",
+        y: "cohort",
+        value: "retained",
+        valueFormat: d3.format(".0%"),
+        xLabel: "Weeks since signup →",
+    });
+
+export const exampleHourlyHeatmapChart = () =>
+    heatmapCard(activity, {
+        x: "hour",
+        y: "day",
+        value: "sessions",
+        valueLabel: "sessions",
+        colors: [accent[4]],
+        xLabel: "Hour of day →",
+    });
+
+export const exampleCorrelationHeatmapChart = () =>
+    heatmapCard(correlations, {
+        x: "b",
+        y: "a",
+        value: "r",
+        scale: "diverging",
+        domain: [-1, 1],
+        valueFormat: d3.format(".2f"),
     });

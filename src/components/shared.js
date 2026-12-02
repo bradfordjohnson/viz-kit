@@ -10,10 +10,10 @@ export const PALETTE = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2"];
 
 export const columnsOf = (data) => Object.keys(data[0] ?? {});
 
-/** Every chart takes a required `value` option naming its metric column. */
-export function requireValue(fn, columns, value) {
+/** A required column-name option; `value` for most charts, `x` and `y` for the scatter. */
+export function requireValue(fn, columns, value, option = "value") {
   if (!value || !columns.includes(value)) {
-    throw new Error(`${fn}: pass { value: "<column>" }; got ${JSON.stringify(value)}, columns are ${columns.join(", ")}`);
+    throw new Error(`${fn}: pass { ${option}: "<column>" }; got ${JSON.stringify(value)}, columns are ${columns.join(", ")}`);
   }
 }
 
@@ -31,6 +31,17 @@ export function requireOneOf(fn, option, value, allowed) {
     const text = list.length > 1 ? `${list.slice(0, -1).join(", ")} or ${list[list.length - 1]}` : list[0];
     throw new Error(`${fn}: ${option} must be ${text}; got ${JSON.stringify(value)}`);
   }
+}
+
+/** Reads a column as numbers or dates: all-number columns stay numeric, anything else is parsed as dates. */
+export function parseAxis(fn, option, data, column) {
+  const numeric = data.every((d) => typeof d[column] === "number");
+  const toX = (v) => (numeric || v instanceof Date ? v : new Date(v));
+  const bad = data.find((d) => !Number.isFinite(+toX(d[column])));
+  if (bad) {
+    throw new Error(`${fn}: ${option} column ${JSON.stringify(column)} has a value that is not a date or number: ${JSON.stringify(bad[column])}`);
+  }
+  return {isTime: !numeric, toX};
 }
 
 // ---------------------------------------------------------------------------
@@ -113,7 +124,7 @@ export function axisTitle(svg, text, {x, y, anchor = "start"}) {
 // Legend, labels, color, animation
 // ---------------------------------------------------------------------------
 
-/** Row legend. shape: "box" (bars, areas) or "line" (line charts). Text width is approximated. */
+/** Row legend. shape: "box" (bars, areas), "line" (line charts) or "dot" (scatter). Text width is approximated. */
 export function drawLegend(svg, names, color, {x, y = 12, shape = "box"} = {}) {
   const g = svg.append("g").attr("transform", `translate(${x},${y})`);
   const sw = shape === "line" ? 14 : 10;
@@ -122,6 +133,8 @@ export function drawLegend(svg, names, color, {x, y = 12, shape = "box"} = {}) {
     const item = g.append("g").attr("transform", `translate(${lx},0)`);
     if (shape === "line") {
       item.append("rect").attr("y", -1.5).attr("width", 14).attr("height", 3).attr("rx", 1.5).attr("fill", color(n));
+    } else if (shape === "dot") {
+      item.append("circle").attr("cx", 5).attr("r", 5).attr("fill", color(n));
     } else {
       item.append("rect").attr("y", -5).attr("width", 10).attr("height", 10).attr("rx", 2).attr("fill", color(n));
     }
@@ -129,6 +142,26 @@ export function drawLegend(svg, names, color, {x, y = 12, shape = "box"} = {}) {
       .attr("fill", "currentColor").attr("fill-opacity", 0.75).style("font-size", "12px").text(n);
     lx += sw + 6 + String(n).length * 6.6 + 18;
   });
+  return g;
+}
+
+/** Inline color-scale legend: min label, gradient bar, max label. `color` maps a value in [lo, hi] to a color. */
+export function drawColorLegend(svg, color, [lo, hi], format, {x, y = 12, width = 120} = {}) {
+  const id = `cl-${Math.random().toString(36).slice(2)}`;
+  const n = 21;
+  svg.append("defs").append("linearGradient").attr("id", id)
+    .selectAll("stop").data(d3.range(n)).join("stop")
+    .attr("offset", (i) => i / (n - 1))
+    .attr("stop-color", (i) => color(lo + ((hi - lo) * i) / (n - 1)));
+
+  const g = svg.append("g").attr("transform", `translate(${x},${y})`);
+  const minText = format(lo), maxText = format(hi);
+  const bx = minText.length * 6.6 + 8;
+  const label = (t, lx) => g.append("text").attr("x", lx).attr("dy", "0.35em")
+    .attr("fill", "currentColor").attr("fill-opacity", 0.75).style("font-size", "12px").text(t);
+  label(minText, 0);
+  g.append("rect").attr("x", bx).attr("y", -4).attr("width", width).attr("height", 8).attr("rx", 4).attr("fill", `url(#${id})`);
+  label(maxText, bx + width + 8);
   return g;
 }
 

@@ -1,6 +1,6 @@
 import * as d3 from "npm:d3";
 import {
-  PALETTE, columnsOf, requireColumn, requireOneOf, requireValue,
+  PALETTE, columnsOf, requireColumn, requireOneOf, requireValue, parseAxis,
   createChart, unitOf, styleAxis, styleGridAxis, axisTitle, drawLegend, spreadLabels, fadeIn
 } from "./shared.js";
 
@@ -64,13 +64,7 @@ export function lineChart(data, {
   };
 
   // ---- parse x: numbers stay numbers, everything else is read as a date
-  const numeric = data.every((d) => typeof d[x] === "number");
-  const isTime = !numeric;
-  const toX = (v) => (numeric || v instanceof Date ? v : new Date(v));
-  const badX = data.find((d) => !Number.isFinite(+toX(d[x])));
-  if (badX) {
-    throw new Error(`lineChart: x column ${JSON.stringify(x)} has a value that is not a date or number: ${JSON.stringify(badX[x])}`);
-  }
+  const {isTime, toX} = parseAxis("lineChart", "x", data, x);
   const toV = (v) => (v == null || v === "" ? NaN : +v);
   const defined = (p) => Number.isFinite(p.v);
 

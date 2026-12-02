@@ -16,6 +16,8 @@ A collection of custom, minimalist D3 and Observable Plot components designed fo
 | **[Bar](#bar)** | [`src/components/bar.js`](./src/components/bar.js) | Simple, stacked, grouped, and 100% stacked bars in either orientation, with totals, in-segment labels, and hover tooltips |
 | **[Line](#line)** | [`src/components/line.js`](./src/components/line.js) | Time-series and trend chart with multiple series, optional area fill, direct end labels, and a shared hover tooltip |
 | **[Treemap](#treemap)** | [`src/components/treemap.js`](./src/components/treemap.js) | Part-to-whole chart with optional nested groups, color by group, name, or value, and hover tooltips with shares of total and of group |
+| **[Scatter](#scatter)** | [`src/components/scatter.js`](./src/components/scatter.js) | Scatter and bubble chart with color by series, size by value, trend lines, log axes, outlier labels, and nearest-point hover |
+| **[Heatmap](#heatmap)** | [`src/components/heatmap.js`](./src/components/heatmap.js) | Grid of cells colored by a metric, with sequential and diverging scales, a color legend, and support for empty cells like cohort triangles |
 
 ### Raincloud
 
@@ -95,3 +97,33 @@ treemapChart(spend, {name: "service", value: "cost", group: "team"})
 ```
 
 Key options: `value` (required), `name`, `group` (a column name or an array for deeper nesting), `colorBy` (`"group"`, `"name"`, or `"value"`), `tile`, `sort`, `colors`, `gap`, `radius`, `showLabels`, `animate`.
+
+## Scatter
+
+How two metrics relate, with optional color, size, and trend lines.
+
+Scatter with trend line
+![Scatter visual](./examples/scatter-example.svg)
+
+```js
+import {scatterChart} from "./components/scatter.js";
+
+scatterChart(channels, {x: "spend", y: "signups", series: "type", size: "revenue", label: "channel", showLabels: 4})
+```
+
+Key options: `x` and `y` (both required), `series`, `size`, `label`, `showLabels` (`true` or a number for the N most outlying), `trend`, `xScale` / `yScale` (`"linear"` or `"log"`), `colors`, `animate`.
+
+## Heatmap
+
+A grid of cells colored by a metric, for cohort retention, activity patterns, and correlation matrices.
+
+Cohort retention
+![Heatmap visual](./examples/heatmap-example.svg)
+
+```js
+import {heatmapChart} from "./components/heatmap.js";
+
+heatmapChart(cohortRetention, {x: "week", y: "cohort", value: "retained", valueFormat: d3.format(".0%")})
+```
+
+Key options: `value` (required), `x`, `y`, `xOrder` / `yOrder`, `scale` (`"sequential"` or `"diverging"`), `domain`, `midpoint`, `aggregate`, `colors`, `showValues`, `animate`.

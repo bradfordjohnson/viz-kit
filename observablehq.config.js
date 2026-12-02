@@ -39,7 +39,9 @@ export default {
         {name: "Funnel", path: "/funnel"},
         {name: "Bar", path: "/bar"},
         {name: "Line", path: "/line"},
-        {name: "Treemap", path: "/treemap"}
+        {name: "Treemap", path: "/treemap"},
+        {name: "Scatter", path: "/scatter"},
+        {name: "Heatmap", path: "/heatmap"}
       ]
     }
   ],

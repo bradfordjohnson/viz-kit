@@ -4,6 +4,7 @@
   "scripts": {
     "clean": "rimraf src/.observablehq/cache",
     "build": "observable build && node scripts/generate-sitemap.js",
+    "readme": "node scripts/generate-readme.js",
     "dev": "observable preview",
     "deploy": "observable deploy",
     "observable": "observable"

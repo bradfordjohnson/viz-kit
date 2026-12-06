@@ -11,11 +11,11 @@ exampleFunnelChart()
 Pass an array of objects ordered top to bottom, with one row per stage. `stage` sets the metric label, and `value` (required) specifies the metric that sizes each bar.
 
 ```js run=false
-import {funnelChart} from "./components/funnel.js";
+import {funnelChart} from "../components/funnel.js";
 ```
 
 ```js
-import {exampleFunnelChart, exampleVerticalFunnelChart, exampleCustomColorFunnelChart} from "./charts.js";
+import {exampleFunnelChart, exampleVerticalFunnelChart, exampleCustomColorFunnelChart} from "../charts.js";
 ```
 
 

@@ -1,17 +1,34 @@
 {
+  "name": "viz-kit",
+  "version": "0.1.0",
+  "description": "Minimalist D3 and Observable Plot chart components.",
+  "repository": "github:bradfordjohnson/viz-kit",
   "type": "module",
   "private": true,
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./*": "./lib/*.js"
+  },
+  "files": [
+    "lib"
+  ],
   "scripts": {
-    "clean": "rimraf src/.observablehq/cache",
+    "clean": "rimraf src/.observablehq/cache lib",
     "build": "observable build && node scripts/generate-sitemap.js",
+    "build:lib": "node scripts/build-lib.js",
+    "prepare": "npm run build:lib",
+    "readme": "node scripts/generate-readme.js",
     "dev": "observable preview",
     "deploy": "observable deploy",
     "observable": "observable"
   },
-  "dependencies": {
-    "@observablehq/framework": "^1.13.4"
+  "peerDependencies": {
+    "d3": "^7.0.0",
+    "d3-sankey": "^0.12.0"
   },
   "devDependencies": {
+    "@observablehq/framework": "^1.13.4",
     "rimraf": "^5.0.5"
   },
   "engines": {

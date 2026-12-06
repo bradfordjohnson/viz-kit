@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { pages } from "./src/pages.js";
 
 const logoSvg = fs.readFileSync(new URL("./src/assets/logo.svg", import.meta.url), "utf8");
 
@@ -34,15 +35,7 @@ export default {
     {
       name: "Components",
       open: true,
-      pages: [
-        {name: "Raincloud", path: "/raincloud"},
-        {name: "Funnel", path: "/funnel"},
-        {name: "Bar", path: "/bar"},
-        {name: "Line", path: "/line"},
-        {name: "Treemap", path: "/treemap"},
-        {name: "Scatter", path: "/scatter"},
-        {name: "Heatmap", path: "/heatmap"}
-      ]
+      pages: pages.map(({ name, path }) => ({ name, path }))
     }
   ],
   // style: "style.css",

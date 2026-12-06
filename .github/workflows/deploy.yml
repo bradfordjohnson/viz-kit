@@ -11,6 +11,7 @@ on:
         - "observablehq.config.js"
         - "package-lock.json"
         - "package.json"
+        - ".github/workflows/deploy.yml"
   # Run this workflow once per day, at 10:15 UTC
   # schedule: [{cron: "15 10 * * *"}]
   # Run this workflow when triggered manually in GitHub’s UI.

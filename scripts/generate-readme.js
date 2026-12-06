@@ -25,6 +25,17 @@ A collection of custom, minimalist D3 and Observable Plot components designed fo
 * **Live Demos:** [viz-kit.fordjohnson.com](https://viz-kit.fordjohnson.com/)
 * **Repository:** [bradfordjohnson/viz-kit](https://github.com/bradfordjohnson/viz-kit)
 
+## Install
+
+\`\`\`sh
+npm install github:bradfordjohnson/viz-kit
+\`\`\`
+
+\`\`\`js
+import { barChart } from "viz-kit";
+// or: import { barChart } from "viz-kit/bar";
+\`\`\`
+
 ## Components
 
 | Chart | Source | Description |

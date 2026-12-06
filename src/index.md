@@ -6,6 +6,10 @@ toc: false
 
 A collection of custom, minimalist D3 and Observable Plot components designed for clarity, clean typography, and easy reuse across my projects and Observable notebooks.
 
+```sh
+npm install github:bradfordjohnson/viz-kit
+```
+
 ```js
 import { pages } from "./pages.js";
 import * as charts from "./charts.js";

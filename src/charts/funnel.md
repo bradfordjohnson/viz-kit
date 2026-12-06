@@ -1,3 +1,11 @@
+```js
+import {
+  exampleFunnelChart,
+  exampleVerticalFunnelChart,
+  exampleCustomColorFunnelChart
+} from "../charts.js";
+```
+
 # Funnel
 
 A D3 funnel chart that visualizes sequential drop-off across ordered stages-commonly used for product onboarding, checkout flows, and marketing or sales pipelines.
@@ -11,13 +19,8 @@ exampleFunnelChart()
 Pass an array of objects ordered top to bottom, with one row per stage. `stage` sets the metric label, and `value` (required) specifies the metric that sizes each bar.
 
 ```js run=false
-import {funnelChart} from "../components/funnel.js";
+import {funnelChart} from "viz-kit";
 ```
-
-```js
-import {exampleFunnelChart, exampleVerticalFunnelChart, exampleCustomColorFunnelChart} from "../charts.js";
-```
-
 
 ## Examples
 

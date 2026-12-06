@@ -1,3 +1,14 @@
+```js
+import {
+  exampleLineChart,
+  exampleDirectLabelLineChart,
+  exampleSmoothLineChart,
+  exampleStepsLineChart,
+  exampleNumericAxisXLineChart,
+  exampleCustomColorLineChart
+} from "../charts.js";
+```
+
 # Line
 
 A D3 line chart for trends over time or any ordered numeric axis. It supports multiple series, optional area fills, direct end labels, and a shared hover tooltip that reads every line at once.
@@ -10,12 +21,10 @@ exampleLineChart()
 
 Pass an array of objects with one row per point (or per point and series). `x` names the horizontal column and `value` (required) names the metric. `series` optionally draws one line per distinct value. Dates (or date strings) get a UTC time axis, and numbers get a linear axis. Missing values leave a gap in the line.
 
-```js
-import {exampleLineChart, exampleDirectLabelLineChart, exampleSmoothLineChart, exampleStepsLineChart, exampleNumericAxisXLineChart, exampleCustomColorLineChart} from "../charts.js";
-```
+
 
 ```js run=false
-import {lineChart} from "../components/line.js";
+import {lineChart} from "viz-kit";
 ```
 
 

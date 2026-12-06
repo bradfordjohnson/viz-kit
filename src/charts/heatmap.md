@@ -5,6 +5,7 @@ import {
   exampleHourlyHeatmapChart,
   exampleCorrelationHeatmapChart
 } from "../charts.js";
+import {heatmapChart} from "../components/heatmap.js";
 ```
 
 # Heatmap
@@ -19,8 +20,8 @@ heatmapChart([...cohortRetention], { x: "week", y: "cohort", value: "retained" }
 
 Pass an array of objects with one row per cell. `x` and `y` name the columns whose distinct values become the grid's columns and rows, and `value` (required) names the metric that colors each cell. Combinations with no row stay empty. Rows that share a cell are combined with `aggregate`.
 
-```js echo
-import {heatmapChart} from "../components/heatmap.js";
+```js run=false
+import {heatmapChart} from "viz-kit";
 ```
 
 ## Examples

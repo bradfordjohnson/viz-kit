@@ -7,6 +7,7 @@ import {
   exampleHorizontalWaterfallChart,
   exampleCashFlowWaterfallChart
 } from "../charts.js";
+import {waterfallChart} from "../components/waterfall.js";
 ```
 
 # Waterfall
@@ -27,8 +28,8 @@ Three options handle the totals:
 - **`endLabel`** appends a final total bar showing the running total, so you don't have to compute the ending value yourself.
 - Rows that aren't marked as totals and have no numeric value are skipped.
 
-```js echo
-import {waterfallChart} from "../components/waterfall.js";
+```js run=false
+import {waterfallChart} from "viz-kit";
 ```
 
 ```js run=false

@@ -20,7 +20,7 @@ exampleTreemapChart()
 Pass a flat array of objects with one row per tile. `name` names the label column, `value` (required) names the metric that sizes each tile, and `group` optionally nests tiles into labeled groups. `group` also accepts an array, outermost first, for deeper hierarchies. Group totals, shares, and the layout are derived for you.
 
 ```js run=false
-import {treemapChart} from "../components/treemap.js";
+import {treemapChart} from "viz-kit";
 ```
 
 ## Examples

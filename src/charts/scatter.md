@@ -2,11 +2,11 @@
 import {
   study,
   channels,
-//   cohortRetention,
   exampleScatterChart,
   exampleBubbleScatterChart,
   exampleLogScatterChart,
 } from "../charts.js";
+import {scatterChart} from "../components/scatter.js";
 ```
 
 # Scatter
@@ -21,8 +21,8 @@ scatterChart([...study], { x: "hours", y: "score", trend: "linear" })
 
 Pass an array of objects with one row per point. `x` and `y` (both required) name the columns on each axis. `series` colors the points, `size` turns the chart into a bubble chart (area is proportional to the value), and `label` names each point for tooltips and labels. A date column on `x` gets a UTC time axis. Rows with a missing x or y are skipped, as are non-positive values on a log axis.
 
-```js echo
-import {scatterChart} from "../components/scatter.js";
+```js run=false
+import {scatterChart} from "viz-kit";
 ```
 
 ## Examples

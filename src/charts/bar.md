@@ -1,3 +1,11 @@
+```js
+import {
+  exampleBarChart,
+  exampleGroupedBarChart,
+  exampleStackedBarChart
+} from "../charts.js";
+```
+
 # Bar
 
 A D3 bar chart with simple, stacked, grouped, and 100% stacked variations in either orientation. Use it for category comparisons, composition over time, or share of total, such as support tickets by status for each day of the week.
@@ -11,11 +19,7 @@ exampleBarChart()
 Pass an array of objects with one row per category (or per category and series). `category` names the label column, `value` (required) names the metric, and `series` optionally splits each bar. `mode` picks the variation: `"stacked"` (default), `"grouped"`, or `"percent"`. Without `series`, rows sharing a category are summed into one bar.
 
 ```js run=false
-import {barChart} from "../components/bar.js";
-```
-
-```js
-import {exampleBarChart, exampleGroupedBarChart, exampleStackedBarChart} from "../charts.js";
+import { barChart } from "viz-kit";
 ```
 
 ## Examples

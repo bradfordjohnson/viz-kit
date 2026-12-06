@@ -17,6 +17,7 @@
     "clean": "rimraf src/.observablehq/cache lib",
     "build": "observable build && node scripts/generate-sitemap.js",
     "build:lib": "node scripts/build-lib.js",
+    "test": "npm run build:lib && node --test",
     "prepare": "npm run build:lib",
     "readme": "node scripts/generate-readme.js",
     "dev": "observable preview",
@@ -29,6 +30,9 @@
   },
   "devDependencies": {
     "@observablehq/framework": "^1.13.4",
+    "d3": "^7.9.2",
+    "d3-sankey": "^0.12.3",
+    "linkedom": "^0.18.15",
     "rimraf": "^5.0.5"
   },
   "engines": {

@@ -18,6 +18,8 @@ A collection of custom, minimalist D3 and Observable Plot components designed fo
 | **[Treemap](#treemap)** | [`src/components/treemap.js`](./src/components/treemap.js) | Part-to-whole chart with optional nested groups, color by group, name, or value, and hover tooltips with shares of total and of group |
 | **[Scatter](#scatter)** | [`src/components/scatter.js`](./src/components/scatter.js) | Scatter and bubble chart with color by series, size by value, trend lines, log axes, outlier labels, and nearest-point hover |
 | **[Heatmap](#heatmap)** | [`src/components/heatmap.js`](./src/components/heatmap.js) | Grid of cells colored by a metric, with sequential and diverging scales, a color legend, and support for empty cells like cohort triangles |
+| **[Sankey](#sankey)** | [`src/components/sankey.js`](./src/components/sankey.js) | Flow diagram from a links table or from per-path rows, with gradient flows, hover highlighting, and shares in tooltips. Requires `d3-sankey` |
+| **[Waterfall](#waterfall)** | [`src/components/waterfall.js`](./src/components/waterfall.js) | Bridge chart that breaks a change into its parts, with running totals, subtotals, dashed connectors, zero crossing, and either orientation |
 
 ### Raincloud
 
@@ -127,3 +129,34 @@ heatmapChart(cohortRetention, {x: "week", y: "cohort", value: "retained", valueF
 ```
 
 Key options: `value` (required), `x`, `y`, `xOrder` / `yOrder`, `scale` (`"sequential"` or `"diverging"`), `domain`, `midpoint`, `aggregate`, `colors`, `showValues`, `animate`.
+
+## Sankey
+
+How a quantity flows between stages, from either a links table or one row per path.
+
+Links with gradient flows
+![Sankey visual](./examples/sankey-example.svg)
+
+```js
+import {sankeyChart} from "./components/sankey.js";
+
+sankeyChart(signupFlow, {source: "source", target: "target", value: "users"})
+sankeyChart(journeys, {value: "users", steps: ["channel", "landing", "outcome", "plan"]})
+```
+
+Needs `d3-sankey` (`npm install d3-sankey`). Key options: `value` (required), `source` / `target` or `steps`, `align`, `colorBy` (`"node"` or `"layer"`), `linkColor` (`"gradient"`, `"source"`, `"target"`, or `"neutral"`), `colors`, `animate`.
+
+## Waterfall
+
+What moved a number and by how much: revenue bridges, profit walks, variance breakdowns, and cash flow.
+
+Revenue bridge
+![Waterfall visual](./examples/waterfall-example.svg)
+
+```js
+import {waterfallChart} from "./components/waterfall.js";
+
+waterfallChart(mrrBridge, {category: "step", value: "change", total: "start", endLabel: "Ending MRR"})
+```
+
+Key options: `value` (required), `category`, `total` (a column marking starting levels and subtotals), `endLabel`, `orient`, `colors` (`[total, increase, decrease]`), `domain`, `animate`.

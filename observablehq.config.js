@@ -35,13 +35,15 @@ export default {
       name: "Components",
       open: true,
       pages: [
-        {name: "Raincloud", path: "/raincloud"},
-        {name: "Funnel", path: "/funnel"},
-        {name: "Bar", path: "/bar"},
-        {name: "Line", path: "/line"},
-        {name: "Treemap", path: "/treemap"},
-        {name: "Scatter", path: "/scatter"},
-        {name: "Heatmap", path: "/heatmap"}
+        {name: "Raincloud", path: "/charts/raincloud"},
+        {name: "Funnel", path: "/charts/funnel"},
+        {name: "Bar", path: "/charts/bar"},
+        {name: "Line", path: "/charts/line"},
+        {name: "Treemap", path: "/charts/treemap"},
+        {name: "Scatter", path: "/charts/scatter"},
+        {name: "Heatmap", path: "/charts/heatmap"},
+        {name:"Sankey", path: "/charts/sankey"},
+        {name: "Waterfall", path: "/charts/waterfall"}
       ]
     }
   ],

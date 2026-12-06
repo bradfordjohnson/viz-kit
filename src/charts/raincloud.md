@@ -11,11 +11,11 @@ exampleRaincloudChart()
 Pass an array of objects with one row per observation. `value` (required) names the metric column, and `group` names the dimension column that gets one cloud per distinct value. Omit `group` to draw a single cloud. The density, quartiles, whiskers, mean and `n` are all derived for you.
 
 ```js run=false
-import {raincloudChart} from "./components/raincloud.js";
+import {raincloudChart} from "../components/raincloud.js";
 ```
 
 ```js
-import {exampleRaincloudChart, exampleVerticalRaincloudChart,exampleSoloRaincloudChart, exampleDryRaincloudChart} from "./charts.js";
+import {exampleRaincloudChart, exampleVerticalRaincloudChart,exampleSoloRaincloudChart, exampleDryRaincloudChart} from "../charts.js";
 ```
 
 

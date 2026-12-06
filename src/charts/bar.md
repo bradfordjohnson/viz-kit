@@ -11,11 +11,11 @@ exampleBarChart()
 Pass an array of objects with one row per category (or per category and series). `category` names the label column, `value` (required) names the metric, and `series` optionally splits each bar. `mode` picks the variation: `"stacked"` (default), `"grouped"`, or `"percent"`. Without `series`, rows sharing a category are summed into one bar.
 
 ```js run=false
-import {barChart} from "./components/bar.js";
+import {barChart} from "../components/bar.js";
 ```
 
 ```js
-import {exampleBarChart, exampleGroupedBarChart, exampleStackedBarChart} from "./charts.js";
+import {exampleBarChart, exampleGroupedBarChart, exampleStackedBarChart} from "../charts.js";
 ```
 
 ## Examples

@@ -6,6 +6,8 @@ import { lineChart } from "./components/line.js";
 import { treemapChart } from "./components/treemap.js";
 import { scatterChart } from "./components/scatter.js";
 import { heatmapChart } from "./components/heatmap.js";
+import { sankeyChart } from "./components/sankey.js";
+import { waterfallChart } from "./components/waterfall.js";
 
 // ---------------------------------------------------------------------------
 // Shared setup
@@ -22,6 +24,8 @@ const lineCard = sized(lineChart);
 const treemapCard = sized(treemapChart);
 const scatterCard = sized(scatterChart);
 const heatmapCard = sized(heatmapChart);
+const sankeyCard = sized(sankeyChart);
+const waterfallCard = sized(waterfallChart);
 
 // Palette for the custom-color examples. Charts with fewer groups use the first few.
 const accent = ["#6366f1", "#8b5cf6", "#ec4899", "#f59e0b", "#10b981", "#06b6d4", "#64748b"];
@@ -187,6 +191,68 @@ const correlation = [
     [0.21, 0.33, 0.41, -0.67, 1.00],
 ];
 const correlations = metricNames.flatMap((a, i) => metricNames.map((b, j) => ({ a, b, r: correlation[i][j] })));
+
+// Sankey (links): where signups come from, which plan they pick, and what happens next
+export const signupFlow = [
+    ["Search", "Trial", 5000],
+    ["Social", "Trial", 2800],
+    ["Email", "Trial", 1500],
+    ["Referral", "Trial", 1500],
+    ["Trial", "Paid", 4300],
+    ["Trial", "Churned", 6500],
+    ["Paid", "Active", 2400],
+    ["Paid", "Churned", 1900]
+].map(([source, target, users]) => ({ source, target, users }));
+
+// Sankey (steps): one row per visitor path; paths that end early leave later columns empty
+export const journeys = [
+    ["Search", "Pricing", "Signup", "Free", 420],
+    ["Search", "Pricing", "Signup", "Pro", 380],
+    ["Search", "Pricing", "Bounce", null, 500],
+    ["Search", "Docs", "Signup", "Free", 450],
+    ["Search", "Docs", "Signup", "Pro", 150],
+    ["Search", "Docs", "Bounce", null, 900],
+    ["Social", "Blog", "Signup", "Free", 260],
+    ["Social", "Blog", "Signup", "Pro", 40],
+    ["Social", "Blog", "Bounce", null, 1200],
+    ["Social", "Pricing", "Signup", "Free", 110],
+    ["Social", "Pricing", "Signup", "Pro", 40],
+    ["Social", "Pricing", "Bounce", null, 250],
+    ["Email", "Pricing", "Signup", "Free", 150],
+    ["Email", "Pricing", "Signup", "Pro", 300],
+    ["Email", "Pricing", "Bounce", null, 150],
+    ["Email", "Docs", "Signup", "Free", 120],
+    ["Email", "Docs", "Signup", "Pro", 80],
+    ["Email", "Docs", "Bounce", null, 100],
+].map(([channel, landing, outcome, plan, users]) => ({ channel, landing, outcome, plan, users }));
+
+// Waterfall: monthly recurring revenue bridge ($K); the first row is a total, the last is added with endLabel
+export const mrrBridge = [
+    { step: "Starting MRR", change: 120, start: true },
+    { step: "New", change: 18 },
+    { step: "Expansion", change: 9.5 },
+    { step: "Contraction", change: -4.2 },
+    { step: "Churn", change: -11.3 },
+];
+
+// Waterfall: profit bridge ($K) with a subtotal row (a total row with no value shows the running total)
+export const profitBridge = [
+    { item: "Revenue", amount: 500, subtotal: true },
+    { item: "Cost of goods", amount: -210 },
+    { item: "Gross profit", amount: null, subtotal: true },
+    { item: "Operating expenses", amount: -180 },
+    { item: "Other income", amount: 20 },
+    { item: "Taxes", amount: -45 },
+];
+
+// Waterfall: quarterly cash flow ($K) that dips below zero
+export const cashFlow = [
+    { quarter: "Opening cash", net: 40, opening: true },
+    { quarter: "Q1", net: -55 },
+    { quarter: "Q2", net: 30 },
+    { quarter: "Q3", net: -45 },
+    { quarter: "Q4", net: 80 },
+];
 
 // ---------------------------------------------------------------------------
 // Bar
@@ -437,4 +503,66 @@ export const exampleCorrelationHeatmapChart = () =>
         scale: "diverging",
         domain: [-1, 1],
         valueFormat: d3.format(".2f"),
+    });
+
+// ---------------------------------------------------------------------------
+// Sankey
+// ---------------------------------------------------------------------------
+
+export const exampleSankeyChart = () =>
+    sankeyCard(signupFlow, { value: "users", valueLabel: "users" });
+
+export const exampleJourneySankeyChart = () =>
+    sankeyCard(journeys, {
+        value: "users",
+        valueLabel: "visitors",
+        steps: ["channel", "landing", "outcome", "plan"],
+        stepLabels: ["Channel", "Landing page", "Outcome", "Plan"],
+    });
+
+export const exampleLayerSankeyChart = () =>
+    sankeyCard(signupFlow, {
+        value: "users",
+        valueLabel: "users",
+        align: "left",
+        colorBy: "layer",
+        linkColor: "neutral",
+        linkOpacity: 0.15,
+        showValues: false,
+    });
+
+// ---------------------------------------------------------------------------
+// Waterfall
+// ---------------------------------------------------------------------------
+
+export const exampleWaterfallChart = () =>
+    waterfallCard(mrrBridge, {
+        category: "step",
+        value: "change",
+        total: "start",
+        endLabel: "Ending MRR",
+        valueLabel: "$K",
+        valueFormat: d3.format(",.1~f"),
+        deltaFormat: d3.format("+,.1~f"),
+        axisLabel: "MRR ($K) ↑",
+    });
+
+export const exampleHorizontalWaterfallChart = () =>
+    waterfallCard(profitBridge, {
+        category: "item",
+        value: "amount",
+        total: "subtotal",
+        endLabel: "Net income",
+        valueLabel: "$K",
+        orient: "horizontal",
+    });
+
+export const exampleCashFlowWaterfallChart = () =>
+    waterfallCard(cashFlow, {
+        category: "quarter",
+        value: "net",
+        total: "opening",
+        endLabel: "Closing cash",
+        valueLabel: "$K",
+        colors: ["#64748b", "#10b981", "#ec4899"],
     });

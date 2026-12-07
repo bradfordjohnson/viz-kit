@@ -24,11 +24,7 @@ import { barChart } from "viz-kit";
 
 ## Examples
 
-```js
-const size = {width: 460, height: 320};
-```
-
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Grouped</h2>
     <h3>Free vs Pro users by region</h3>

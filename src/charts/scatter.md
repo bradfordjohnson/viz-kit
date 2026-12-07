@@ -27,21 +27,24 @@ import {scatterChart} from "viz-kit";
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Trend line</h2>
     <h3>Hours studied vs exam score</h3>
     ${exampleScatterChart()}
+
   </div>
   <div class="card">
     <h2>Bubbles</h2>
     <h3>Spend vs signups, sized by revenue, labeled outliers</h3>
     ${exampleBubbleScatterChart()}
+
   </div>
   <div class="card">
     <h2>Log axes</h2>
     <h3>Request volume vs p95 latency, with a trend line</h3>
     ${exampleLogScatterChart()}
+    
   </div>
 </div>
 

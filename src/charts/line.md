@@ -30,7 +30,7 @@ import {lineChart} from "viz-kit";
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>End labels</h2>
     <h3>Direct labels instead of a legend</h3>

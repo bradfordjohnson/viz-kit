@@ -47,21 +47,24 @@ The flag column must appear on the first row of your data, because the chart rea
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Revenue bridge</h2>
     <h3>Starting MRR to ending MRR</h3>
     ${exampleWaterfallChart()}
+    
   </div>
   <div class="card">
     <h2>Profit walk</h2>
     <h3>Horizontal, with a gross profit subtotal</h3>
     ${exampleHorizontalWaterfallChart()}
+
   </div>
   <div class="card">
     <h2>Cash flow</h2>
     <h3>Crosses zero, custom colors</h3>
     ${exampleCashFlowWaterfallChart()}
+
   </div>
 </div>
 

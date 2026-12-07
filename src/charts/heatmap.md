@@ -26,21 +26,24 @@ import {heatmapChart} from "viz-kit";
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Cohort retention</h2>
     <h3>A triangle: newer cohorts have fewer weeks</h3>
     ${exampleHeatmapChart()}
+
   </div>
   <div class="card">
     <h2>Activity by hour</h2>
     <h3>Sessions by weekday and hour, custom color</h3>
     ${exampleHourlyHeatmapChart()}
+    
   </div>
   <div class="card">
     <h2>Correlation matrix</h2>
     <h3>Diverging scale centered on zero</h3>
     ${exampleCorrelationHeatmapChart()}
+
   </div>
 </div>
 

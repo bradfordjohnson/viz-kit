@@ -25,21 +25,24 @@ import {raincloudChart} from "viz-kit";
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Vertical</h2>
     <h3>Columns instead of rows</h3>
     ${exampleVerticalRaincloudChart()}
+
   </div>
   <div class="card">
     <h2>Single cloud</h2>
     <h3>No group</h3>
     ${exampleSoloRaincloudChart()}
+
   </div>
   <div class="card">
     <h2>Group-scaled, no rain</h2>
     <h3>Fixed bandwidth</h3>
     ${exampleDryRaincloudChart()}
+
   </div>
 </div>
 

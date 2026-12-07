@@ -25,7 +25,7 @@ import {treemapChart} from "viz-kit";
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Grouped</h2>
     <h3>Cloud spend by team and service</h3>

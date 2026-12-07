@@ -48,21 +48,24 @@ sankeyChart(journeys, {
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Links</h2>
     <h3>Channel to plan to outcome, gradient flows</h3>
     ${exampleSankeyChart()}
+
   </div>
   <div class="card">
     <h2>Steps</h2>
     <h3>Visitor paths with column headers</h3>
     ${exampleJourneySankeyChart()}
+
   </div>
   <div class="card">
     <h2>Colored by column</h2>
     <h3>Left-aligned, neutral flows</h3>
     ${exampleLayerSankeyChart()}
+    
   </div>
 </div>
 

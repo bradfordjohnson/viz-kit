@@ -29,11 +29,13 @@ import {funnelChart} from "viz-kit";
     <h2>Left-aligned</h2>
     <h3>Percentages line up in one column</h3>
     ${exampleVerticalFunnelChart()}
+
   </div>
   <div class="card">
     <h2>Custom colors</h2>
     <h3>With a tooltip unit</h3>
     ${exampleCustomColorFunnelChart()}
+    
   </div>
 </div>
 

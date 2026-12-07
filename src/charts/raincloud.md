@@ -1,3 +1,12 @@
+```js
+import {
+  exampleRaincloudChart,
+  exampleVerticalRaincloudChart,
+  exampleSoloRaincloudChart,
+  exampleDryRaincloudChart
+} from "../charts.js";
+```
+
 # Raincloud
 
 A D3 raincloud plot that shows a distribution three ways at once: a smoothed density cloud, a box plot with whiskers, and the raw observations as jittered "rain". It is useful for comparing distributions across groups, such as session length by device, latency by region, or scores by cohort, without hiding the shape or the sample size behind a single summary statistic.
@@ -11,31 +20,29 @@ exampleRaincloudChart()
 Pass an array of objects with one row per observation. `value` (required) names the metric column, and `group` names the dimension column that gets one cloud per distinct value. Omit `group` to draw a single cloud. The density, quartiles, whiskers, mean and `n` are all derived for you.
 
 ```js run=false
-import {raincloudChart} from "../components/raincloud.js";
+import {raincloudChart} from "viz-kit";
 ```
-
-```js
-import {exampleRaincloudChart, exampleVerticalRaincloudChart,exampleSoloRaincloudChart, exampleDryRaincloudChart} from "../charts.js";
-```
-
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Vertical</h2>
     <h3>Columns instead of rows</h3>
     ${exampleVerticalRaincloudChart()}
+
   </div>
   <div class="card">
     <h2>Single cloud</h2>
     <h3>No group</h3>
     ${exampleSoloRaincloudChart()}
+
   </div>
   <div class="card">
     <h2>Group-scaled, no rain</h2>
     <h3>Fixed bandwidth</h3>
     ${exampleDryRaincloudChart()}
+
   </div>
 </div>
 

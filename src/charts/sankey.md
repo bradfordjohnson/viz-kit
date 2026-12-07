@@ -6,6 +6,7 @@ import {
   exampleJourneySankeyChart,
   exampleLayerSankeyChart
 } from "../charts.js";
+import {sankeyChart} from "../components/sankey.js";
 ```
 
 # Sankey
@@ -24,8 +25,8 @@ The chart takes the same rows two ways, depending on how your data is shaped.
 
 **Steps:** one row per path. `steps` lists the columns left to right, and each row adds its value to every hop along them. A missing value ends the path there, so a visitor who bounced simply stops at that column. The same name in two columns becomes two separate nodes.
 
-```js echo
-import {sankeyChart} from "../components/sankey.js";
+```js run=false
+import {sankeyChart} from "viz-kit";
 ```
 
 ```js run=false
@@ -47,21 +48,24 @@ sankeyChart(journeys, {
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Links</h2>
     <h3>Channel to plan to outcome, gradient flows</h3>
     ${exampleSankeyChart()}
+
   </div>
   <div class="card">
     <h2>Steps</h2>
     <h3>Visitor paths with column headers</h3>
     ${exampleJourneySankeyChart()}
+
   </div>
   <div class="card">
     <h2>Colored by column</h2>
     <h3>Left-aligned, neutral flows</h3>
     ${exampleLayerSankeyChart()}
+    
   </div>
 </div>
 

@@ -5,6 +5,7 @@ import {
   exampleHourlyHeatmapChart,
   exampleCorrelationHeatmapChart
 } from "../charts.js";
+import {heatmapChart} from "../components/heatmap.js";
 ```
 
 # Heatmap
@@ -19,27 +20,30 @@ heatmapChart([...cohortRetention], { x: "week", y: "cohort", value: "retained" }
 
 Pass an array of objects with one row per cell. `x` and `y` name the columns whose distinct values become the grid's columns and rows, and `value` (required) names the metric that colors each cell. Combinations with no row stay empty. Rows that share a cell are combined with `aggregate`.
 
-```js echo
-import {heatmapChart} from "../components/heatmap.js";
+```js run=false
+import {heatmapChart} from "viz-kit";
 ```
 
 ## Examples
 
-<div class="grid grid-cols-2">
+<div class="grid grid-cols-2" style="grid-auto-rows: auto;">
   <div class="card">
     <h2>Cohort retention</h2>
     <h3>A triangle: newer cohorts have fewer weeks</h3>
     ${exampleHeatmapChart()}
+
   </div>
   <div class="card">
     <h2>Activity by hour</h2>
     <h3>Sessions by weekday and hour, custom color</h3>
     ${exampleHourlyHeatmapChart()}
+    
   </div>
   <div class="card">
     <h2>Correlation matrix</h2>
     <h3>Diverging scale centered on zero</h3>
     ${exampleCorrelationHeatmapChart()}
+
   </div>
 </div>
 

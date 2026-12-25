@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { pages } from "./src/pages.js";
 
 const logoSvg = fs.readFileSync(new URL("./src/assets/logo.svg", import.meta.url), "utf8");
+const snowflakesHtml = fs.readFileSync(new URL("./src/assets/_snowflakes.html", import.meta.url), "utf8");
 
 function logo(size = 32) {
   return logoSvg.replace(
@@ -69,7 +70,9 @@ export default {
         display: none !important;
       }
     }
-    </style>`,
+    </style>
+  </div>
+  ${snowflakesHtml}`,
   // footer: '<a href="https://fordjohnson.com" data-ui-section="footer">Ford Johnson</a> · <a href="https://github.com/bradfordjohnson/viz-kit" data-ui-section="footer">GitHub</a>',
   // sidebar: true, // whether to show the sidebar
   toc: true, // whether to show the table of contents

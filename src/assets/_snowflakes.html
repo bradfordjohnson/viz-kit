@@ -228,12 +228,35 @@
     rafId = window.requestAnimationFrame(tick);
   }
 
-  function start() {
+  var exposureTracked = false;
+  var initialExposureReason = forceOn
+    ? 'query_param'
+    : storedPref === 'on'
+      ? 'local_storage'
+      : 'default';
+
+  function trackExposure(reason) {
+    if (exposureTracked) return;
+    exposureTracked = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'feature_exposure',
+      eventModel: {
+        feature_name: 'snowflakes',
+        exposure_reason: reason || initialExposureReason,
+        in_feature_window: inHolidayWindow,
+        from_analytics: true
+      }
+    });
+  }
+
+  function start(reason) {
     if (!enabled || rafId !== null || document.hidden) return;
     if (!ensureCanvas()) return;
     canvas.style.display = '';
     lastTime = 0;
     rafId = window.requestAnimationFrame(tick);
+    trackExposure(reason);
   }
 
   function stop(clear) {
@@ -304,7 +327,7 @@
     writePref(enabled ? 'on' : 'off');
     syncButton();
     if (enabled) {
-      start();
+      start('user_toggle');
     } else {
       stop(true);
     }
